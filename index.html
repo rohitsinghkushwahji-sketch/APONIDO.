@@ -90,6 +90,8 @@ section.first{border-top:0}
 .av.sq{border-radius:12px}
 .auth{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}.auth form{margin-top:1rem;padding:1rem}.tabs{display:flex;gap:.5rem;margin-top:1rem}.tabs button{flex:1;padding:.5rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:600 .95rem inherit;font-family:inherit;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:.4rem 0}.bar>i{display:block;height:100%;background:var(--brand)}.proj{border:1px solid var(--line);border-radius:12px;padding:1rem;margin:1rem 0}.proj h4{margin:0 0 .3rem}.ms{list-style:none;padding:0;margin:.6rem 0}.ms li{display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.35rem 0;border-top:1px solid var(--line)}.proj select,.proj textarea{width:100%;font:inherit;padding:.4rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.ms select{width:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem;margin:1rem 0}.stat{border:1px solid var(--line);border-radius:12px;padding:.8rem}.stat strong{display:block;font-size:1.5rem}.stat span{font-size:.9rem;opacity:.8}.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.chip{padding:.3rem .7rem;border-radius:99px;background:var(--brand);color:var(--brand-ink);font-weight:600;font-size:.9rem}.sample{opacity:.8}
 </style>
 </head>
 <body>
@@ -233,7 +235,7 @@ section.first{border-top:0}
     <h2>Login and registration</h2>
     <p class="lead">Clients and company members use separate portals.</p>
     <div class="auth">
-      <div class="person" data-portal="client"><h3>Client portal</h3><p class="role">For businesses working with us</p></div>
+      <div class="person" data-portal="client"><h3>Client portal</h3><p class="role">For businesses working with us</p><p>Log in to see live progress on your project milestones.</p></div>
       <div class="person" data-portal="staff"><h3>Company portal</h3><p class="role">For founders and employees</p><p>New employee accounts are active after a founder approves them.</p></div>
     </div>
     <p class="lead" id="localnote" hidden>Test mode: accounts are saved only in this browser. For the live website, run server.py.</p>
@@ -252,6 +254,7 @@ section.first{border-top:0}
   <section class="first"><div class="wrap">
     <h2 id="pt">Welcome</h2><p class="lead" id="ps"></p>
     <div id="pend"></div>
+    <div id="proj"></div>
     <button class="btn alt" id="lo" type="button">Log out</button>
   </div></section>
 </div>
@@ -285,7 +288,8 @@ section.first{border-top:0}
 /*LOCAL-START*/
   var LOCAL=false, LS='aponido-local';
   function ld0(){try{return JSON.parse(localStorage.getItem(LS))||{u:[],s:null,n:1};}catch(e){return {u:[],s:null,n:1};}}
-  var SEED=[{name:'Rohit Kushwah',email:'rohitsinghkushwahji@gmail.com',salt:'39f7171dbc7b8b0b916385af9f556d0a',pw:'019158c6945559454980f3c912ae3a6cb7907dfca2d44e8886287c10fe636d55',title:'Founder'}];
+  var SEED=[{name:'Rohit Kushwah',email:'rohitsinghkushwahji@gmail.com',salt:'39f7171dbc7b8b0b916385af9f556d0a',pw:'019158c6945559454980f3c912ae3a6cb7907dfca2d44e8886287c10fe636d55',title:'Founder'},
+    {name:'Lakshya Gupta',email:'guptalakshya564@gmail.com',salt:'667a352744a83b49bd4c24b27009ea46',pw:'19110322064d7799c563a96bfacf0f7774f1a0f4a084588dc053e2326e9c085c',title:'Co-founder'}];
   function ld(){var d=ld0();SEED.forEach(function(x){var u=d.u.filter(function(y){return y.email===x.email;})[0];
     if(!u){u={id:d.n++,email:x.email};d.u.push(u);}
     u.name=x.name;u.salt=x.salt;u.pw=x.pw;u.role='founder';u.title=x.title;u.ok=true;});return d;}
@@ -297,26 +301,43 @@ section.first{border-top:0}
   function rnd(){var a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a).map(function(x){return x.toString(16).padStart(2,'0');}).join('');}
   function bad(m){return Promise.reject(new Error(m));}
   function local(path,b){
-    b=b||{};var d=ld(),nn=$('localnote');
+    b=b||{};var d=ld(),nn=$('localnote');d.p=d.p||[];
     if(nn)nn.innerHTML='Test mode: accounts are saved only in this browser ('+d.u.length+' saved here, '+d.u.filter(function(x){return x.role==='founder';}).length+' of 2 founders). <a href="#setup">Founder setup</a>. For the live website, run server.py.';
     var me=d.u.filter(function(x){return x.id===d.s;})[0]||null;
     var email=String(b.email||'').trim().toLowerCase(),name=String(b.name||'').trim(),pw=String(b.password||'');
     function pub(u){return {name:u.name,email:u.email,role:u.role,title:u.title};}
     if(path==='/api/me')return Promise.resolve({user:me&&pub(me)});
     if(path==='/api/pending'){if(!me||me.role!=='founder')return bad('Founders only.');
-      return Promise.resolve({pending:d.u.filter(function(x){return x.role==='employee'&&!x.ok;}).map(function(x){return {id:x.id,name:x.name,email:x.email};})});}
+      return Promise.resolve({pending:d.u.filter(function(x){return x.role==='employee'&&!x.ok;}).map(function(x){return {id:x.id,name:x.name,email:x.email,phone:x.phone,title:x.title};})});}
     if(path==='/api/approve'){if(!me||me.role!=='founder')return bad('Founders only.');
       d.u.forEach(function(x){if(x.id===b.id&&x.role==='employee')x.ok=true;});sv(d);return Promise.resolve({ok:1});}
+    if(path==='/api/projects'){if(!me)return bad('Please log in.');
+      var cl=function(e){var c=d.u.filter(function(x){return x.email===e;})[0];return c?c.name:e;};
+      var ps=d.p.filter(function(q){return me.role==='client'?q.client===me.email:true;}).map(function(q){return {id:q.id,name:q.name,ms:q.ms,upd:q.upd,clientName:cl(q.client)};});
+      return Promise.resolve({projects:ps,clients:me.role==='client'?[]:d.u.filter(function(x){return x.role==='client';}).map(function(x){return {email:x.email,name:x.name};})});}
+    if(path==='/api/project-add'){if(!me||me.role==='client')return bad('Team only.');
+      var lines=String(b.ms||'').split('\n').map(function(x){return x.trim();}).filter(Boolean).slice(0,20);
+      if(!String(b.name||'').trim()||!b.client||!lines.length)return bad('Enter client, project name and at least one milestone.');
+      d.p.push({id:d.n++,client:b.client,name:String(b.name).trim(),ms:lines.map(function(t){return {t:t,s:'todo'};}),upd:Date.now()});sv(d);return Promise.resolve({ok:1});}
+    if(path==='/api/milestone'){if(!me||me.role==='client')return bad('Team only.');
+      d.p.forEach(function(q){if(q.id===b.id&&q.ms[b.i]&&['todo','doing','done'].indexOf(b.s)>-1){q.ms[b.i].s=b.s;if(b.s==='done')q.ms[b.i].d=Date.now();else delete q.ms[b.i].d;q.upd=Date.now();}});sv(d);return Promise.resolve({ok:1});}
+    if(path==='/api/project-delete'){if(!me||me.role!=='founder')return bad('Founders only.');
+      d.p=d.p.filter(function(q){return q.id!==b.id;});sv(d);return Promise.resolve({ok:1});}
+    if(path==='/api/reject'){if(!me||me.role!=='founder')return bad('Founders only.');
+      d.u=d.u.filter(function(x){return !(x.id===b.id&&x.role==='employee'&&!x.ok);});sv(d);return Promise.resolve({ok:1});}
     if(path==='/api/logout'){d.s=null;sv(d);return Promise.resolve({ok:1});}
     if(path==='/api/register'){
       if((b.portal!=='client'&&b.portal!=='staff')||!name||email.indexOf('@')<1||pw.length<8)return bad('Enter name, valid email and a password of 8+ characters.');
       if(d.u.some(function(x){return x.email===email;}))return bad('This email is already registered.');
+      var phone=String(b.phone||'').trim(),desig=String(b.designation||'').trim();
+      if(b.portal==='staff'&&(phone.replace(/\D/g,'').length<7||!desig))return bad('Enter your phone number and role / designation.');
       var salt=rnd(),role=b.portal==='client'?'client':'employee';
-      return hx(pw,salt).then(function(h){d.u.push({id:d.n++,name:name,email:email,salt:salt,pw:h,role:role,ok:role==='client'});sv(d);
+      return hx(pw,salt).then(function(h){var nu={id:d.n++,name:name,email:email,salt:salt,pw:h,role:role,ok:role==='client'};
+        if(role==='employee'){nu.phone=phone;nu.title=desig;}d.u.push(nu);sv(d);
         return {message:role==='client'?'Account created. You can log in now.':'Request sent. You can log in after a founder approves you.'};});}
     if(path==='/api/login'){
       var u=d.u.filter(function(x){return x.email===email;})[0];
-      if(!u)return bad('No account with this email in this browser. Create it first in Founder setup.');
+      if(!u)return bad('No account found for this email. Please register first (founders: use Founder setup).');
       return hx(pw,u.salt).then(function(h){
         if(h!==u.pw)throw new Error('Wrong password for this email.');
         if((b.portal==='client')!==(u.role==='client'))throw new Error(u.role==='client'?'This is a client account. Use the Client portal.':'This is a company account. Use the Company portal.');
@@ -349,6 +370,7 @@ section.first{border-top:0}
     function draw(){
       f.innerHTML=(mode==='register'?'<label>Full name<input name="name" autocomplete="name" required></label>':'')+
         '<label>Email<input name="email" type="email" autocomplete="email" required></label>'+
+        (mode==='register'&&portal==='staff'?'<label>Phone<input name="phone" type="tel" autocomplete="tel" required></label><label>Role / designation<input name="designation" placeholder="e.g. Web developer" required></label>':'')+
         '<label>Password<input name="password" type="password" minlength="8" autocomplete="'+(mode==='login'?'current-password':'new-password')+'" required></label>'+
         '<button class="btn" type="submit">'+(mode==='login'?'Log in':'Create account')+'</button>';
       tabs.children[0].setAttribute('aria-pressed',mode==='login');tabs.children[1].setAttribute('aria-pressed',mode==='register');
@@ -374,19 +396,88 @@ section.first{border-top:0}
       api('/api/setup',d).then(function(j){m.textContent=j.message+' Create the other one too, or go to Login.';f.reset();})
         .catch(function(e){m.textContent=e.message==='Not found.'?'Setup is only for test mode. With server.py use: python server.py add-founder':e.message;});});
     box.appendChild(f);})();
+  function pct(p){var n=p.ms.length,t=0;if(!n)return 0;p.ms.forEach(function(m){t+=m.s==='done'?1:(m.s==='doing'?.5:0);});return Math.round(t/n*100);}
+  function el(tag,txt,cls){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e;}
+  function projCard(p,u){
+    var staff=u.role!=='client',c=el('div',null,'proj'),pc=pct(p);
+    c.appendChild(el('h4',p.name+(staff?' \u2013 '+p.clientName:'')));
+    var l=el('p',pc+'% complete');l.style.fontWeight='600';c.appendChild(l);
+    var bar=el('div',null,'bar');bar.setAttribute('role','progressbar');bar.setAttribute('aria-valuenow',pc);bar.setAttribute('aria-valuemin',0);bar.setAttribute('aria-valuemax',100);
+    var i=document.createElement('i');i.style.width=pc+'%';bar.appendChild(i);c.appendChild(bar);
+    var ul=el('ul',null,'ms');
+    p.ms.forEach(function(m,k){var li=document.createElement('li'),lab=el('span',m.t);lab.style.flex='1';li.appendChild(lab);
+      if(staff){var sel=document.createElement('select');
+        [['todo','Not started'],['doing','In progress'],['done','Done']].forEach(function(o){var op=el('option',o[1]);op.value=o[0];if(m.s===o[0])op.selected=true;sel.appendChild(op);});
+        sel.onchange=function(){api('/api/milestone',{id:p.id,i:k,s:sel.value}).then(function(){loadProjects(u);});};li.appendChild(sel);}
+      else li.appendChild(el('span',m.s==='done'?'\u2713 Done':(m.s==='doing'?'\u25D0 In progress':'\u25CB Not started')));
+      ul.appendChild(li);});
+    c.appendChild(ul);
+    c.appendChild(el('p','Last updated: '+new Date(p.upd).toLocaleDateString(),'role'));
+    if(u.role==='founder'){var del=el('button','Delete project','btn alt');del.type='button';
+      del.onclick=function(){if(confirm('Delete this project?'))api('/api/project-delete',{id:p.id}).then(function(){loadProjects(u);});};c.appendChild(del);}
+    return c;
+  }
+  function projForm(clients,u){
+    var f=el('form',null,'proj');f.noValidate=true;
+    if(!clients.length){f.appendChild(el('p','No client accounts yet. A client must register in the Client portal first.'));return f;}
+    var lc=el('label','Client'),s=document.createElement('select');s.name='client';
+    clients.forEach(function(c){var o=el('option',c.name+' ('+c.email+')');o.value=c.email;s.appendChild(o);});lc.appendChild(s);f.appendChild(lc);
+    var ln=el('label','Project name'),n=document.createElement('input');n.name='name';n.required=true;ln.appendChild(n);f.appendChild(ln);
+    var lm=el('label','Milestones (one per line)'),t=document.createElement('textarea');t.name='ms';t.rows=5;t.value='Discuss\nDesign\nBuild\nLaunch and support';lm.appendChild(t);f.appendChild(lm);
+    var b=el('button','Add project','btn');b.type='submit';f.appendChild(b);var out=el('p',null);out.setAttribute('role','status');f.appendChild(out);
+    f.addEventListener('submit',function(ev){ev.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=v;});
+      api('/api/project-add',d).then(function(){loadProjects(u);}).catch(function(e){out.textContent=e.message;});});
+    return f;
+  }
+  function stats(ps){var tot=0,done=0,doing=0,sum=0;
+    ps.forEach(function(p){sum+=pct(p);tot+=p.ms.length;p.ms.forEach(function(m){if(m.s==='done')done++;else if(m.s==='doing')doing++;});});
+    return {projects:ps.length,tot:tot,done:done,doing:doing,avg:ps.length?Math.round(sum/ps.length):0};}
+  function statGrid(st){var g=el('div',null,'stats');
+    [[st.avg+'%','Overall progress'],[st.done+' / '+st.tot,'Milestones done'],[st.doing,'In progress'],[st.projects,'Projects']].forEach(function(x){
+      var c=el('div',null,'stat');c.appendChild(el('strong',x[0]));c.appendChild(el('span',x[1]));g.appendChild(c);});return g;}
+  function achievements(ps){var w=document.createElement('div'),st=stats(ps),chips=el('div',null,'chips'),items=[];
+    w.appendChild(el('h3','Achievements'));
+    if(st.done>=1)chips.appendChild(el('span','\u2605 First milestone completed','chip'));
+    if(st.tot&&st.avg>=50)chips.appendChild(el('span','\u2605 Halfway there','chip'));
+    if(ps.some(function(p){return pct(p)===100;}))chips.appendChild(el('span','\u2605 Project delivered','chip'));
+    if(chips.children.length)w.appendChild(chips);
+    ps.forEach(function(p){p.ms.forEach(function(m){if(m.s==='done')items.push({t:p.name+': '+m.t,d:m.d});});});
+    if(!items.length)w.appendChild(el('p','No milestones completed yet. They will be listed here as the team finishes them.'));
+    else{var ul=el('ul',null,'ms');items.forEach(function(x){var li=document.createElement('li');li.appendChild(el('span','\u2713 '+x.t));li.appendChild(el('span',x.d?new Date(x.d).toLocaleDateString():''));ul.appendChild(li);});w.appendChild(ul);}
+    return w;}
+  function loadProjects(u){
+    var box=$('proj');
+    api('/api/projects').then(function(j){
+      box.textContent='';var staff=u.role!=='client';
+      box.appendChild(el('h3',staff?'Client projects':'Your project progress'));
+      if(staff){box.appendChild(projForm(j.clients||[],u));
+        if(!j.projects.length)box.appendChild(el('p','No projects yet. Add one above.'));
+        j.projects.forEach(function(p){box.appendChild(projCard(p,u));});return;}
+      var ps=j.projects,sample=false;
+      if(!ps.length){sample=true;box.appendChild(el('p','No project has been added to your account yet. Here is a sample of how your dashboard will look once the team adds it.'));
+        ps=[{id:0,name:'Sample: Company website',clientName:'',upd:Date.now(),ms:[{t:'Discuss',s:'done'},{t:'Design',s:'done'},{t:'Build',s:'doing'},{t:'Launch and support',s:'todo'}]}];}
+      var wrap=el('div',null,sample?'sample':'');
+      wrap.appendChild(statGrid(stats(ps)));
+      ps.forEach(function(p){wrap.appendChild(projCard(p,u));});
+      wrap.appendChild(achievements(ps));
+      box.appendChild(wrap);
+    }).catch(function(){});
+  }
   function loadMe(){
     api('/api/me').then(function(j){
       var u=j.user;$('navlogin').textContent=u?'My portal':'Login';$('navlogin').setAttribute('href',u?'#portal':'#login');
       if(!u){if(location.hash==='#portal')location.hash='#login';return;}
       $('pt').textContent='Welcome, '+u.name;
-      $('ps').textContent=u.role==='client'?'Client account · '+u.email:(u.role==='founder'?(u.title||'Founder'):'Employee')+' account · '+u.email;
-      $('pend').textContent='';
+      $('ps').textContent=u.role==='client'?'Client account · '+u.email:(u.role==='founder'?(u.title||'Founder'):(u.title?u.title+' (Employee)':'Employee'))+' account · '+u.email;
+      $('pend').textContent='';loadProjects(u);
       if(u.role==='founder'){api('/api/pending').then(function(p){
         var h=document.createElement('h3');h.textContent='Employee accounts waiting for approval';$('pend').appendChild(h);
         if(!p.pending.length){var e=document.createElement('p');e.textContent='No pending requests.';$('pend').appendChild(e);}
-        p.pending.forEach(function(x){var row=document.createElement('p');row.textContent=x.name+' ('+x.email+') ';
+        p.pending.forEach(function(x){var row=document.createElement('p');row.textContent=x.name+' ('+x.email+(x.phone?', '+x.phone:'')+(x.title?', '+x.title:'')+') ';
           var b=document.createElement('button');b.className='btn';b.textContent='Approve';b.type='button';
-          b.onclick=function(){api('/api/approve',{id:x.id}).then(loadMe);};row.appendChild(b);$('pend').appendChild(row);});
+          b.onclick=function(){api('/api/approve',{id:x.id}).then(loadMe);};row.appendChild(b);
+          var r=document.createElement('button');r.className='btn alt';r.textContent='Reject';r.type='button';r.style.marginLeft='.5rem';
+          r.onclick=function(){api('/api/reject',{id:x.id}).then(loadMe);};row.appendChild(r);$('pend').appendChild(row);});
       });}
     }).catch(function(){});
   }
