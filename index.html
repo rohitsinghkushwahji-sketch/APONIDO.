@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aponido Technologies – Software, web and mobile apps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#eaf4fd;--surface:#ffffff;--ink:#0e2a47;--muted:#47627e;--line:#c9dff2;
+  --brand:#1a77cc;--brand-ink:#ffffff;--accent:#ffb703;--panel:#0e2a47;--panel-ink:#e6f1fb;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#08182a;--surface:#0f2640;--ink:#e6f1fb;--muted:#9db8d1;--line:#1f3d5c;
+    --brand:#6cc3ff;--brand-ink:#06233d;--accent:#ffc533;--panel:#040f1b;--panel-ink:#e6f1fb;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#08182a;--surface:#0f2640;--ink:#e6f1fb;--muted:#9db8d1;--line:#1f3d5c;
+  --brand:#6cc3ff;--brand-ink:#06233d;--accent:#ffc533;--panel:#040f1b;--panel-ink:#e6f1fb;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{font:700 1.25rem Sora,sans-serif;text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--brand)}
+nav{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.theme{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.35rem .8rem;font:600 .9rem inherit;font-family:inherit;cursor:pointer}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);padding:.8rem 1.4rem;border-radius:8px;font-weight:600;text-decoration:none;border:0;font-size:1rem;font-family:inherit;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.hero{padding:4.5rem 0 3.5rem;display:grid;gap:2.5rem;grid-template-columns:1.15fr .85fr;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5.2vw,3.7rem);letter-spacing:-.03em}
+.hero p{max-width:34em;color:var(--muted);font-size:1.15rem;margin:1.2rem 0 1.8rem}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.term{background:var(--panel);color:var(--panel-ink);border-radius:12px;padding:1.2rem 1.3rem;font:500 .9rem/1.8 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+.term .d{color:#8fb0cf}.term .ok{color:var(--accent)}
+.dots{display:flex;gap:6px;margin-bottom:.8rem}.dots i{width:10px;height:10px;border-radius:50%;background:#3a5a7c}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(1.6rem,3.2vw,2.2rem);letter-spacing:-.02em;max-width:22em}
+.lead{color:var(--muted);max-width:40em;margin:.8rem 0 2rem}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.services article{padding:1.6rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:-1px -1px 0 0}
+.services h3{font-size:1.15rem;margin-bottom:.5rem}
+.services p{margin:0;color:var(--muted);font-size:1rem}
+.steps{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--brand);padding-top:1rem}
+.steps li::before{content:"Step " counter(s);font:700 .85rem Sora,sans-serif;color:var(--brand)}
+.steps h3{font-size:1.1rem;margin:.3rem 0 .4rem}
+.steps p{margin:0;color:var(--muted)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.facts{display:grid;gap:1rem;align-content:start}
+.facts div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem}
+.facts strong{display:block;font-family:Sora,sans-serif}
+form{display:grid;gap:1rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.5rem}
+label{display:grid;gap:.35rem;font-weight:600}
+input,textarea{font:inherit;padding:.7rem .8rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.5rem}
+.contact address{font-style:normal;color:var(--muted);display:grid;gap:.4rem;margin-top:1rem}
+#msg{margin:0;font-weight:600;color:var(--brand)}
+footer{border-top:1px solid var(--line);padding:1.6rem 0;color:var(--muted);font-size:.95rem}
+@media (max-width:820px){
+  .hero,.about,.contact{grid-template-columns:1fr}
+  .hero{padding-top:2.5rem}
+}
+.view[hidden]{display:none}
+section.first{border-top:0}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.people.big{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.person{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.4rem}
+.person h3{font-size:1.1rem}
+.person p{margin:.4rem 0 0;color:var(--muted)}
+.person .role{color:var(--brand);font-weight:600}
+.av{width:64px;height:64px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font:700 1.4rem Sora,sans-serif;margin-bottom:1rem}
+.av.sq{border-radius:12px}
+.auth{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}.auth form{margin-top:1rem;padding:1rem}.tabs{display:flex;gap:.5rem;margin-top:1rem}.tabs button{flex:1;padding:.5rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:600 .95rem inherit;font-family:inherit;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#top">Aponido<b>.</b></a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#process">How we work</a>
+      <a href="#about">About</a>
+      <a href="#founders">Founders</a>
+      <a href="#team">Team</a>
+      <a href="#clients">Clients</a>
+      <a href="#login" id="navlogin">Login</a>
+      <a href="#contact">Contact</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top"><div class="view" id="v-home">
+  <div class="wrap hero">
+    <div>
+      <h1>Software built around how your business really runs.</h1>
+      <p>Aponido Technologies designs and builds websites, mobile apps and custom software for growing businesses, and stays with you after launch.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Start a project</a>
+        <a class="btn alt" href="#services">See our services</a>
+      </div>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div><span class="d">$</span> aponido new client-project</div>
+      <div><span class="ok">✓</span> requirements agreed</div>
+      <div><span class="ok">✓</span> design approved</div>
+      <div><span class="ok">✓</span> weekly demo shipped</div>
+      <div><span class="d">$</span> aponido launch</div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>What we build</h2>
+      <p class="lead">One team for the full job, from the first sketch to the server it runs on.</p>
+      <div class="services">
+        <article><h3>Websites and web apps</h3><p>Fast, secure sites, portals and dashboards that work on every screen.</p></article>
+        <article><h3>Mobile apps</h3><p>Android and iOS apps with a clean interface and reliable backend.</p></article>
+        <article><h3>Custom software</h3><p>Billing, inventory, CRM and internal tools shaped to your process.</p></article>
+        <article><h3>UI/UX design</h3><p>Clear screens and flows, tested with real users before development.</p></article>
+        <article><h3>Support and maintenance</h3><p>Updates, backups, monitoring and quick fixes after launch.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <h2>A simple process, with no surprises</h2>
+      <ol class="steps">
+        <li><h3>Discuss</h3><p>We listen, ask questions and write down exactly what you need.</p></li>
+        <li><h3>Design</h3><p>You see and approve screens before any code is written.</p></li>
+        <li><h3>Build</h3><p>Short cycles with a working demo every week.</p></li>
+        <li><h3>Launch and support</h3><p>We deploy, train your team and keep it running.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>A technology partner, not just a vendor</h2>
+        <p class="lead">Aponido Technologies is a software company that works with startups and established businesses. We write plain, maintainable code and explain every decision in plain language, so you always know where your project stands.</p>
+      </div>
+      <div class="facts">
+        <div><strong>Clear pricing</strong>Fixed scope and fixed quote before work begins.</div>
+        <div><strong>Your code, your ownership</strong>Everything we build is handed over to you.</div>
+        <div><strong>Reachable team</strong>Talk directly to the people building your product.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <h2>Tell us what you need</h2>
+        <p class="lead">Share a few details and we will reply with next steps.</p>
+        <address>
+          <span>Email: hello@aponido.com</span>
+          <span>Phone: +91 00000 00000</span>
+          <span>Indore, Madhya Pradesh, India</span>
+        </address>
+      </div>
+      <form id="f" novalidate>
+        <label>Your name<input id="n" name="name" autocomplete="name" required></label>
+        <label>Email<input id="e" name="email" type="email" autocomplete="email" required></label>
+        <label>About your project<textarea id="m" name="message" required></textarea></label>
+        <button class="btn" type="submit">Send message</button>
+        <p id="msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="v-founders" hidden>
+  <section class="first"><div class="wrap">
+    <h2>Founders</h2>
+    <p class="lead">The people who started Aponido Technologies and set its direction.</p>
+    <div class="people big">
+      <article class="person"><div class="av">R</div><h3>Rohit Kushwah</h3><p class="role">Founder</p><p>Write a short story here: background, experience and why Aponido was started.</p></article>
+      <article class="person"><div class="av">L</div><h3>Lakshya Gupta</h3><p class="role">Co-founder</p><p>Write a short story here: background, technical expertise and what they lead at Aponido.</p></article>
+    </div>
+  </div></section>
+</div>
+
+<div class="view" id="v-team" hidden>
+  <section class="first"><div class="wrap">
+    <h2>Our team</h2>
+    <p class="lead">Developers, designers and managers who build and support every project.</p>
+    <div class="people">
+      <article class="person"><div class="av">E</div><h3>Employee name</h3><p class="role">Lead developer</p></article>
+      <article class="person"><div class="av">E</div><h3>Employee name</h3><p class="role">UI/UX designer</p></article>
+      <article class="person"><div class="av">E</div><h3>Employee name</h3><p class="role">Mobile app developer</p></article>
+      <article class="person"><div class="av">E</div><h3>Employee name</h3><p class="role">Project manager</p></article>
+    </div>
+  </div></section>
+</div>
+
+<div class="view" id="v-clients" hidden>
+  <section class="first"><div class="wrap">
+    <h2>Our clients</h2>
+    <p class="lead">Businesses we have built software for.</p>
+    <div class="people">
+      <article class="person"><div class="av sq">C</div><h3>Client name</h3><p class="role">Project type</p><p>Add a short description of the work done and the result.</p></article>
+      <article class="person"><div class="av sq">C</div><h3>Client name</h3><p class="role">Project type</p><p>Add a short description of the work done and the result.</p></article>
+      <article class="person"><div class="av sq">C</div><h3>Client name</h3><p class="role">Project type</p><p>Add a short description of the work done and the result.</p></article>
+    </div>
+    <p class="lead" style="margin-top:2rem">Want to work with us? <a href="#contact">Start a project</a>.</p>
+  </div></section>
+</div>
+<div class="view" id="v-login" hidden>
+  <section class="first"><div class="wrap">
+    <h2>Login and registration</h2>
+    <p class="lead">Clients and company members use separate portals.</p>
+    <div class="auth">
+      <div class="person" data-portal="client"><h3>Client portal</h3><p class="role">For businesses working with us</p></div>
+      <div class="person" data-portal="staff"><h3>Company portal</h3><p class="role">For founders and employees</p><p>New employee accounts are active after a founder approves them.</p></div>
+    </div>
+    <p class="lead" id="localnote" hidden>Test mode: accounts are saved only in this browser. For the live website, run server.py.</p>
+    <p id="authmsg" role="status" style="font-weight:600"></p>
+  </div></section>
+</div>
+<div class="view" id="v-setup" hidden>
+  <section class="first"><div class="wrap">
+    <h2>Founder setup</h2>
+    <p class="lead">Create the Founder and Co-founder accounts. This works only until both exist, then it locks.</p>
+    <div class="auth"><div class="person" id="setupbox"></div></div>
+    <p id="setupmsg" role="status" style="font-weight:600"></p>
+  </div></section>
+</div>
+<div class="view" id="v-portal" hidden>
+  <section class="first"><div class="wrap">
+    <h2 id="pt">Welcome</h2><p class="lead" id="ps"></p>
+    <div id="pend"></div>
+    <button class="btn alt" id="lo" type="button">Log out</button>
+  </div></section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> Aponido Technologies. All rights reserved.</div>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('y').textContent = new Date().getFullYear();
+  var root = document.documentElement, btn = document.getElementById('theme');
+  try { var s = localStorage.getItem('aponido-theme'); if (s) root.setAttribute('data-theme', s); } catch(e){}
+  btn.addEventListener('click', function(){
+    var dark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('aponido-theme', next); } catch(e){}
+  });
+  function route(){
+    var h = location.hash.slice(1), views = ['founders','team','clients','login','portal','setup'];
+    var show = views.indexOf(h) > -1 ? h : 'home';
+    ['home'].concat(views).forEach(function(v){ document.getElementById('v-'+v).hidden = (v !== show); });
+    if (show !== 'home') { window.scrollTo(0,0); return; }
+    var t = h && document.getElementById(h);
+    if (t) t.scrollIntoView(); else window.scrollTo(0,0);
+  }
+  var $=function(i){return document.getElementById(i)}, msg=$('authmsg');
+/*LOCAL-START*/
+  var LOCAL=false, LS='aponido-local';
+  function ld0(){try{return JSON.parse(localStorage.getItem(LS))||{u:[],s:null,n:1};}catch(e){return {u:[],s:null,n:1};}}
+  var SEED=[{name:'Rohit Kushwah',email:'rohitsinghkushwahji@gmail.com',salt:'39f7171dbc7b8b0b916385af9f556d0a',pw:'019158c6945559454980f3c912ae3a6cb7907dfca2d44e8886287c10fe636d55',title:'Founder'}];
+  function ld(){var d=ld0();SEED.forEach(function(x){var u=d.u.filter(function(y){return y.email===x.email;})[0];
+    if(!u){u={id:d.n++,email:x.email};d.u.push(u);}
+    u.name=x.name;u.salt=x.salt;u.pw=x.pw;u.role='founder';u.title=x.title;u.ok=true;});return d;}
+  function sv(d){localStorage.setItem(LS,JSON.stringify(d));}
+  function hx(pw,salt){var enc=new TextEncoder();
+    return crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']).then(function(k){
+      return crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:150000,hash:'SHA-256'},k,256);
+    }).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0');}).join('');});}
+  function rnd(){var a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a).map(function(x){return x.toString(16).padStart(2,'0');}).join('');}
+  function bad(m){return Promise.reject(new Error(m));}
+  function local(path,b){
+    b=b||{};var d=ld(),nn=$('localnote');
+    if(nn)nn.innerHTML='Test mode: accounts are saved only in this browser ('+d.u.length+' saved here, '+d.u.filter(function(x){return x.role==='founder';}).length+' of 2 founders). <a href="#setup">Founder setup</a>. For the live website, run server.py.';
+    var me=d.u.filter(function(x){return x.id===d.s;})[0]||null;
+    var email=String(b.email||'').trim().toLowerCase(),name=String(b.name||'').trim(),pw=String(b.password||'');
+    function pub(u){return {name:u.name,email:u.email,role:u.role,title:u.title};}
+    if(path==='/api/me')return Promise.resolve({user:me&&pub(me)});
+    if(path==='/api/pending'){if(!me||me.role!=='founder')return bad('Founders only.');
+      return Promise.resolve({pending:d.u.filter(function(x){return x.role==='employee'&&!x.ok;}).map(function(x){return {id:x.id,name:x.name,email:x.email};})});}
+    if(path==='/api/approve'){if(!me||me.role!=='founder')return bad('Founders only.');
+      d.u.forEach(function(x){if(x.id===b.id&&x.role==='employee')x.ok=true;});sv(d);return Promise.resolve({ok:1});}
+    if(path==='/api/logout'){d.s=null;sv(d);return Promise.resolve({ok:1});}
+    if(path==='/api/register'){
+      if((b.portal!=='client'&&b.portal!=='staff')||!name||email.indexOf('@')<1||pw.length<8)return bad('Enter name, valid email and a password of 8+ characters.');
+      if(d.u.some(function(x){return x.email===email;}))return bad('This email is already registered.');
+      var salt=rnd(),role=b.portal==='client'?'client':'employee';
+      return hx(pw,salt).then(function(h){d.u.push({id:d.n++,name:name,email:email,salt:salt,pw:h,role:role,ok:role==='client'});sv(d);
+        return {message:role==='client'?'Account created. You can log in now.':'Request sent. You can log in after a founder approves you.'};});}
+    if(path==='/api/login'){
+      var u=d.u.filter(function(x){return x.email===email;})[0];
+      if(!u)return bad('No account with this email in this browser. Create it first in Founder setup.');
+      return hx(pw,u.salt).then(function(h){
+        if(h!==u.pw)throw new Error('Wrong password for this email.');
+        if((b.portal==='client')!==(u.role==='client'))throw new Error(u.role==='client'?'This is a client account. Use the Client portal.':'This is a company account. Use the Company portal.');
+        if(!u.ok)throw new Error('Your account is waiting for founder approval.');
+        d.s=u.id;sv(d);return {ok:1};});}
+    if(path==='/api/setup'){
+      var fs=d.u.filter(function(x){return x.role==='founder';}),t=b.title==='Co-founder'?'Co-founder':'Founder';
+      if(fs.length>=2)return bad('Setup is locked. Both founder accounts already exist.');
+      if(fs.some(function(x){return x.title===t;}))return bad('The '+t+' account already exists.');
+      if(!name||email.indexOf('@')<1||pw.length<10)return bad('Enter name, valid email and a password of 10+ characters.');
+      if(pw!==b.password2)return bad('Passwords do not match.');
+      if(d.u.some(function(x){return x.email===email;}))return bad('This email is already registered.');
+      var s2=rnd();return hx(pw,s2).then(function(h){d.u.push({id:d.n++,name:name,email:email,salt:s2,pw:h,role:'founder',title:t,ok:true});sv(d);
+        return {message:t+' account created for '+name+'.'};});}
+    return bad('Not found.');
+  }
+/*LOCAL-END*/
+  function api(path,body){
+    if(LOCAL)return local(path,body);
+    return fetch(path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
+      .then(function(r){return r.json().then(function(j){if(!r.ok){var er=new Error(j.error||'Request failed.');er.server=true;throw er;}return j;});})
+      .catch(function(e){if(e.server)throw e;LOCAL=true;$('localnote').hidden=false;return local(path,body);});
+  }
+  function noServer(e){msg.textContent=(e&&e.message&&e.message!=='Failed to fetch'&&!/JSON|Unexpected/.test(e.message))?e.message:'Login needs the Aponido server to be running. Start server.py and open the site from it.';}
+  document.querySelectorAll('[data-portal]').forEach(function(box){
+    var portal=box.getAttribute('data-portal'), mode='login';
+    var tabs=document.createElement('div');tabs.className='tabs';
+    tabs.innerHTML='<button type="button" aria-pressed="true">Login</button><button type="button" aria-pressed="false">Register</button>';
+    var f=document.createElement('form');f.noValidate=true;
+    function draw(){
+      f.innerHTML=(mode==='register'?'<label>Full name<input name="name" autocomplete="name" required></label>':'')+
+        '<label>Email<input name="email" type="email" autocomplete="email" required></label>'+
+        '<label>Password<input name="password" type="password" minlength="8" autocomplete="'+(mode==='login'?'current-password':'new-password')+'" required></label>'+
+        '<button class="btn" type="submit">'+(mode==='login'?'Log in':'Create account')+'</button>';
+      tabs.children[0].setAttribute('aria-pressed',mode==='login');tabs.children[1].setAttribute('aria-pressed',mode==='register');
+    }
+    tabs.children[0].onclick=function(){mode='login';draw();};tabs.children[1].onclick=function(){mode='register';draw();};
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();msg.textContent='Please wait…';
+      var d={portal:portal};new FormData(f).forEach(function(v,k){d[k]=v;});
+      api(mode==='login'?'/api/login':'/api/register',d).then(function(j){
+        if(mode==='login'){location.hash='#portal';loadMe();} else {msg.textContent=j.message;mode='login';draw();}
+      }).catch(noServer);
+    });
+    box.appendChild(tabs);box.appendChild(f);draw();
+  });
+  (function(){var box=$('setupbox'),f=document.createElement('form');f.noValidate=true;
+    f.innerHTML='<label>Full name<input name="name" required></label><label>Email<input name="email" type="email" required></label>'+
+      '<label>Role<select name="title"><option>Founder</option><option>Co-founder</option></select></label>'+
+      '<label>Password (10+ characters)<input name="password" type="password" minlength="10" autocomplete="new-password" required></label>'+
+      '<label>Repeat password<input name="password2" type="password" autocomplete="new-password" required></label>'+
+      '<button class="btn" type="submit">Create account</button>';
+    f.addEventListener('submit',function(ev){ev.preventDefault();var m=$('setupmsg');m.textContent='Please wait…';
+      var d={};new FormData(f).forEach(function(v,k){d[k]=v;});
+      api('/api/setup',d).then(function(j){m.textContent=j.message+' Create the other one too, or go to Login.';f.reset();})
+        .catch(function(e){m.textContent=e.message==='Not found.'?'Setup is only for test mode. With server.py use: python server.py add-founder':e.message;});});
+    box.appendChild(f);})();
+  function loadMe(){
+    api('/api/me').then(function(j){
+      var u=j.user;$('navlogin').textContent=u?'My portal':'Login';$('navlogin').setAttribute('href',u?'#portal':'#login');
+      if(!u){if(location.hash==='#portal')location.hash='#login';return;}
+      $('pt').textContent='Welcome, '+u.name;
+      $('ps').textContent=u.role==='client'?'Client account · '+u.email:(u.role==='founder'?(u.title||'Founder'):'Employee')+' account · '+u.email;
+      $('pend').textContent='';
+      if(u.role==='founder'){api('/api/pending').then(function(p){
+        var h=document.createElement('h3');h.textContent='Employee accounts waiting for approval';$('pend').appendChild(h);
+        if(!p.pending.length){var e=document.createElement('p');e.textContent='No pending requests.';$('pend').appendChild(e);}
+        p.pending.forEach(function(x){var row=document.createElement('p');row.textContent=x.name+' ('+x.email+') ';
+          var b=document.createElement('button');b.className='btn';b.textContent='Approve';b.type='button';
+          b.onclick=function(){api('/api/approve',{id:x.id}).then(loadMe);};row.appendChild(b);$('pend').appendChild(row);});
+      });}
+    }).catch(function(){});
+  }
+  $('lo').onclick=function(){api('/api/logout',{}).then(function(){location.hash='#login';loadMe();});};
+  loadMe();
+  window.addEventListener('hashchange', route);
+  route();
+  document.getElementById('f').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var n = document.getElementById('n').value.trim(),
+        e = document.getElementById('e').value.trim(),
+        m = document.getElementById('m').value.trim(),
+        out = document.getElementById('msg');
+    if (!n || !m || !/^\S+@\S+\.\S+$/.test(e)) {
+      out.style.color = 'inherit';
+      out.textContent = 'Please enter your name, a valid email and a short message.';
+      return;
+    }
+    var body = 'Name: ' + n + '\nEmail: ' + e + '\n\n' + m;
+    window.location.href = 'mailto:hello@aponido.com?subject=' + encodeURIComponent('Project enquiry from ' + n) + '&body=' + encodeURIComponent(body);
+    out.style.color = '';
+    out.textContent = 'Opening your email app to send this message.';
+  });
+})();
+</script>
+</body>
+</html>
