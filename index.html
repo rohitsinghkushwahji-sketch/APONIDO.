@@ -1,507 +1,326 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aponido Technologies – Software, web and mobile apps</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<title>APONIDO Technologies – Internal Workspace</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  color-scheme:light;
-  --bg:#eaf4fd;--surface:#ffffff;--ink:#0e2a47;--muted:#47627e;--line:#c9dff2;
-  --brand:#1a77cc;--brand-ink:#ffffff;--accent:#ffb703;--panel:#0e2a47;--panel-ink:#e6f1fb;
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --bg:#08182a;--surface:#0f2640;--ink:#e6f1fb;--muted:#9db8d1;--line:#1f3d5c;
-    --brand:#6cc3ff;--brand-ink:#06233d;--accent:#ffc533;--panel:#040f1b;--panel-ink:#e6f1fb;
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#08182a;--surface:#0f2640;--ink:#e6f1fb;--muted:#9db8d1;--line:#1f3d5c;
-  --brand:#6cc3ff;--brand-ink:#06233d;--accent:#ffc533;--panel:#040f1b;--panel-ink:#e6f1fb;
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Source Sans 3",system-ui,sans-serif}
-h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.15;margin:0}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
-.logo{font:700 1.25rem Sora,sans-serif;text-decoration:none;letter-spacing:-.02em}
-.logo b{color:var(--brand)}
-nav{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}
-nav a{text-decoration:none;font-weight:600;color:var(--muted)}
-nav a:hover{color:var(--ink)}
-.theme{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.35rem .8rem;font:600 .9rem inherit;font-family:inherit;cursor:pointer}
-.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);padding:.8rem 1.4rem;border-radius:8px;font-weight:600;text-decoration:none;border:0;font-size:1rem;font-family:inherit;cursor:pointer}
-.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-.hero{padding:4.5rem 0 3.5rem;display:grid;gap:2.5rem;grid-template-columns:1.15fr .85fr;align-items:center}
-.hero h1{font-size:clamp(2.2rem,5.2vw,3.7rem);letter-spacing:-.03em}
-.hero p{max-width:34em;color:var(--muted);font-size:1.15rem;margin:1.2rem 0 1.8rem}
-.cta{display:flex;gap:.8rem;flex-wrap:wrap}
-.term{background:var(--panel);color:var(--panel-ink);border-radius:12px;padding:1.2rem 1.3rem;font:500 .9rem/1.8 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
-.term .d{color:#8fb0cf}.term .ok{color:var(--accent)}
-.dots{display:flex;gap:6px;margin-bottom:.8rem}.dots i{width:10px;height:10px;border-radius:50%;background:#3a5a7c}
-section{padding:3.5rem 0;border-top:1px solid var(--line)}
-section>.wrap>h2{font-size:clamp(1.6rem,3.2vw,2.2rem);letter-spacing:-.02em;max-width:22em}
-.lead{color:var(--muted);max-width:40em;margin:.8rem 0 2rem}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
-.services article{padding:1.6rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:-1px -1px 0 0}
-.services h3{font-size:1.15rem;margin-bottom:.5rem}
-.services p{margin:0;color:var(--muted);font-size:1rem}
-.steps{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;counter-reset:s}
-.steps li{counter-increment:s;border-top:3px solid var(--brand);padding-top:1rem}
-.steps li::before{content:"Step " counter(s);font:700 .85rem Sora,sans-serif;color:var(--brand)}
-.steps h3{font-size:1.1rem;margin:.3rem 0 .4rem}
-.steps p{margin:0;color:var(--muted)}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
-.facts{display:grid;gap:1rem;align-content:start}
-.facts div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem}
-.facts strong{display:block;font-family:Sora,sans-serif}
-form{display:grid;gap:1rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.5rem}
-label{display:grid;gap:.35rem;font-weight:600}
-input,textarea{font:inherit;padding:.7rem .8rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-textarea{min-height:120px;resize:vertical}
-.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.5rem}
-.contact address{font-style:normal;color:var(--muted);display:grid;gap:.4rem;margin-top:1rem}
-#msg{margin:0;font-weight:600;color:var(--brand)}
-footer{border-top:1px solid var(--line);padding:1.6rem 0;color:var(--muted);font-size:.95rem}
-@media (max-width:820px){
-  .hero,.about,.contact{grid-template-columns:1fr}
-  .hero{padding-top:2.5rem}
-}
-.view[hidden]{display:none}
-section.first{border-top:0}
-.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
-.people.big{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.person{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.4rem}
-.person h3{font-size:1.1rem}
-.person p{margin:.4rem 0 0;color:var(--muted)}
-.person .role{color:var(--brand);font-weight:600}
-.av{width:64px;height:64px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font:700 1.4rem Sora,sans-serif;margin-bottom:1rem}
-.av.sq{border-radius:12px}
-.auth{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}.auth form{margin-top:1rem;padding:1rem}.tabs{display:flex;gap:.5rem;margin-top:1rem}.tabs button{flex:1;padding:.5rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:600 .95rem inherit;font-family:inherit;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:.4rem 0}.bar>i{display:block;height:100%;background:var(--brand)}.proj{border:1px solid var(--line);border-radius:12px;padding:1rem;margin:1rem 0}.proj h4{margin:0 0 .3rem}.ms{list-style:none;padding:0;margin:.6rem 0}.ms li{display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.35rem 0;border-top:1px solid var(--line)}.proj select,.proj textarea{width:100%;font:inherit;padding:.4rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.ms select{width:auto}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem;margin:1rem 0}.stat{border:1px solid var(--line);border-radius:12px;padding:.8rem}.stat strong{display:block;font-size:1.5rem}.stat span{font-size:.9rem;opacity:.8}.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.chip{padding:.3rem .7rem;border-radius:99px;background:var(--brand);color:var(--brand-ink);font-weight:600;font-size:.9rem}.sample{opacity:.8}
-</style>
-</head>
-<body>
-<header class="top">
-  <div class="wrap bar">
-    <a class="logo" href="#top">Aponido<b>.</b></a>
-    <nav aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#process">How we work</a>
-      <a href="#about">About</a>
-      <a href="#founders">Founders</a>
-      <a href="#team">Team</a>
-      <a href="#clients">Clients</a>
-      <a href="#login" id="navlogin">Login</a>
-      <a href="#contact">Contact</a>
-      <button class="theme" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
-    </nav>
-  </div>
-</header>
-
-<main id="top"><div class="view" id="v-home">
-  <div class="wrap hero">
-    <div>
-      <h1>Software built around how your business really runs.</h1>
-      <p>Aponido Technologies designs and builds websites, mobile apps and custom software for growing businesses, and stays with you after launch.</p>
-      <div class="cta">
-        <a class="btn" href="#contact">Start a project</a>
-        <a class="btn alt" href="#services">See our services</a>
-      </div>
-    </div>
-    <div class="term" aria-hidden="true">
-      <div class="dots"><i></i><i></i><i></i></div>
-      <div><span class="d">$</span> aponido new client-project</div>
-      <div><span class="ok">✓</span> requirements agreed</div>
-      <div><span class="ok">✓</span> design approved</div>
-      <div><span class="ok">✓</span> weekly demo shipped</div>
-      <div><span class="d">$</span> aponido launch</div>
-    </div>
-  </div>
-
-  <section id="services">
-    <div class="wrap">
-      <h2>What we build</h2>
-      <p class="lead">One team for the full job, from the first sketch to the server it runs on.</p>
-      <div class="services">
-        <article><h3>Websites and web apps</h3><p>Fast, secure sites, portals and dashboards that work on every screen.</p></article>
-        <article><h3>Mobile apps</h3><p>Android and iOS apps with a clean interface and reliable backend.</p></article>
-        <article><h3>Custom software</h3><p>Billing, inventory, CRM and internal tools shaped to your process.</p></article>
-        <article><h3>UI/UX design</h3><p>Clear screens and flows, tested with real users before development.</p></article>
-        <article><h3>Support and maintenance</h3><p>Updates, backups, monitoring and quick fixes after launch.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="process">
-    <div class="wrap">
-      <h2>A simple process, with no surprises</h2>
-      <ol class="steps">
-        <li><h3>Discuss</h3><p>We listen, ask questions and write down exactly what you need.</p></li>
-        <li><h3>Design</h3><p>You see and approve screens before any code is written.</p></li>
-        <li><h3>Build</h3><p>Short cycles with a working demo every week.</p></li>
-        <li><h3>Launch and support</h3><p>We deploy, train your team and keep it running.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="wrap about">
-      <div>
-        <h2>A technology partner, not just a vendor</h2>
-        <p class="lead">Aponido Technologies is a software company that works with startups and established businesses. We write plain, maintainable code and explain every decision in plain language, so you always know where your project stands.</p>
-      </div>
-      <div class="facts">
-        <div><strong>Clear pricing</strong>Fixed scope and fixed quote before work begins.</div>
-        <div><strong>Your code, your ownership</strong>Everything we build is handed over to you.</div>
-        <div><strong>Reachable team</strong>Talk directly to the people building your product.</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="wrap contact">
-      <div>
-        <h2>Tell us what you need</h2>
-        <p class="lead">Share a few details and we will reply with next steps.</p>
-        <address>
-          <span>Email: hello@aponido.com</span>
-          <span>Phone: +91 00000 00000</span>
-          <span>Indore, Madhya Pradesh, India</span>
-        </address>
-      </div>
-      <form id="f" novalidate>
-        <label>Your name<input id="n" name="name" autocomplete="name" required></label>
-        <label>Email<input id="e" name="email" type="email" autocomplete="email" required></label>
-        <label>About your project<textarea id="m" name="message" required></textarea></label>
-        <button class="btn" type="submit">Send message</button>
-        <p id="msg" role="status"></p>
-      </form>
-    </div>
-  </section>
-</div>
-
-<div class="view" id="v-founders" hidden>
-  <section class="first"><div class="wrap">
-    <h2>Founders</h2>
-    <p class="lead">The people who started Aponido Technologies and set its direction.</p>
-    <div class="people big">
-      <article class="person"><div class="av">R</div><h3>Rohit Kushwah</h3><p class="role">Founder</p><p>Write a short story here: background, experience and why Aponido was started.</p></article>
-      <article class="person"><div class="av">L</div><h3>Lakshya Gupta</h3><p class="role">Co-founder</p><p>Write a short story here: background, technical expertise and what they lead at Aponido.</p></article>
-    </div>
-  </div></section>
-</div>
-
-<div class="view" id="v-team" hidden>
-  <section class="first"><div class="wrap">
-    <h2>Our team</h2>
-    <p class="lead">Developers, designers and managers who build and support every project.</p>
-    <div class="people">
-      <article class="person"><div class="av">E</div><h3>Employee name</h3><p class="role">Lead developer</p></article>
-      <article class="person"><div class="av">E</div><h3>Employee name</h3><p class="role">UI/UX designer</p></article>
-      <article class="person"><div class="av">E</div><h3>Employee name</h3><p class="role">Mobile app developer</p></article>
-      <article class="person"><div class="av">E</div><h3>Employee name</h3><p class="role">Project manager</p></article>
-    </div>
-  </div></section>
-</div>
-
-<div class="view" id="v-clients" hidden>
-  <section class="first"><div class="wrap">
-    <h2>Our clients</h2>
-    <p class="lead">Businesses we have built software for.</p>
-    <div class="people">
-      <article class="person"><div class="av sq">C</div><h3>Client name</h3><p class="role">Project type</p><p>Add a short description of the work done and the result.</p></article>
-      <article class="person"><div class="av sq">C</div><h3>Client name</h3><p class="role">Project type</p><p>Add a short description of the work done and the result.</p></article>
-      <article class="person"><div class="av sq">C</div><h3>Client name</h3><p class="role">Project type</p><p>Add a short description of the work done and the result.</p></article>
-    </div>
-    <p class="lead" style="margin-top:2rem">Want to work with us? <a href="#contact">Start a project</a>.</p>
-  </div></section>
-</div>
-<div class="view" id="v-login" hidden>
-  <section class="first"><div class="wrap">
-    <h2>Login and registration</h2>
-    <p class="lead">Clients and company members use separate portals.</p>
-    <div class="auth">
-      <div class="person" data-portal="client"><h3>Client portal</h3><p class="role">For businesses working with us</p><p>Log in to see live progress on your project milestones.</p></div>
-      <div class="person" data-portal="staff"><h3>Company portal</h3><p class="role">For founders and employees</p><p>New employee accounts are active after a founder approves them.</p></div>
-    </div>
-    <p class="lead" id="localnote" hidden>Test mode: accounts are saved only in this browser. For the live website, run server.py.</p>
-    <p id="authmsg" role="status" style="font-weight:600"></p>
-  </div></section>
-</div>
-<div class="view" id="v-setup" hidden>
-  <section class="first"><div class="wrap">
-    <h2>Founder setup</h2>
-    <p class="lead">Create the Founder and Co-founder accounts. This works only until both exist, then it locks.</p>
-    <div class="auth"><div class="person" id="setupbox"></div></div>
-    <p id="setupmsg" role="status" style="font-weight:600"></p>
-  </div></section>
-</div>
-<div class="view" id="v-portal" hidden>
-  <section class="first"><div class="wrap">
-    <h2 id="pt">Welcome</h2><p class="lead" id="ps"></p>
-    <div id="pend"></div>
-    <div id="proj"></div>
-    <button class="btn alt" id="lo" type="button">Log out</button>
-  </div></section>
-</div>
-</main>
-
-<footer>
-  <div class="wrap">© <span id="y"></span> Aponido Technologies. All rights reserved.</div>
-</footer>
-
+:root{color-scheme:light;--bg:#eef5fc;--sf:#fff;--ink:#0e2a47;--mu:#51697f;--ln:#d2e2f1;--br:#1a77cc;--bi:#fff;--ac:#ffb703;--bad:#c62828;--ok:#2e7d32;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#08182a;--sf:#0f2640;--ink:#e6f1fb;--mu:#9db8d1;--ln:#1f3d5c;--br:#6cc3ff;--bi:#06233d;--ac:#ffc533;--bad:#ff8a80;--ok:#81c784}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#08182a;--sf:#0f2640;--ink:#e6f1fb;--mu:#9db8d1;--ln:#1f3d5c;--br:#6cc3ff;--bi:#06233d;--ac:#ffc533;--bad:#ff8a80;--ok:#81c784}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.2}h2{font-size:1.4rem}h3{font-size:1.02rem}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{background:var(--br);color:var(--bi);border:0;border-radius:8px;padding:.5rem .9rem;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ln)}.btn.sm{padding:.2rem .55rem;font-size:.85rem}.btn.bad{background:var(--bad);color:#fff}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input,select,textarea{padding:.55rem .65rem;border-radius:8px;border:1px solid var(--ln);background:var(--bg);width:100%}textarea{min-height:80px;resize:vertical}
+label{display:grid;gap:.25rem;font-weight:600;font-size:.92rem}form{display:grid;gap:.8rem}
+.err{color:var(--bad);font-weight:600;margin:0;min-height:1.2em}
+.login{max-width:400px;margin:8vh auto;padding:0 1rem}.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:1.1rem}
+.logo{font:700 1.25rem Sora,sans-serif}.logo b{color:var(--br)}
+.tabs{display:flex;gap:.4rem;margin:1rem 0}.tabs button{flex:1}.tabs [aria-pressed=true]{background:var(--br);color:var(--bi)}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+aside{background:var(--sf);border-right:1px solid var(--ln);padding:1rem;display:flex;flex-direction:column;gap:.3rem;position:sticky;top:0;height:100vh}
+aside nav{display:flex;flex-direction:column;gap:.2rem;margin-top:1rem}
+.nv{text-align:left;background:none;border:0;padding:.55rem .7rem;border-radius:8px;cursor:pointer;color:var(--mu);font-weight:600}
+.nv[aria-current=true]{background:var(--br);color:var(--bi)}
+.me{margin-top:auto;font-size:.85rem;color:var(--mu);display:grid;gap:.4rem}
+main{padding:1.3rem;min-width:0}.hd{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin-bottom:1rem}
+.stat b{display:block;font:700 1.7rem Sora,sans-serif;color:var(--br)}.stat span{color:var(--mu);font-size:.88rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+.bar{height:8px;background:var(--ln);border-radius:9px;overflow:hidden;margin:.35rem 0}.bar i{display:block;height:100%;background:var(--br)}
+.tg{display:inline-block;padding:0 .5rem;border-radius:99px;border:1px solid var(--ln);font-size:.78rem;font-weight:600;color:var(--mu);margin-right:.25rem}
+.tg.Urgent,.tg.late{color:var(--bad);border-color:var(--bad)}.tg.High{color:var(--ac)}
+.list{display:grid;gap:.7rem}.row{display:flex;justify-content:space-between;gap:.6rem;align-items:flex-start;flex-wrap:wrap}
+.mu{color:var(--mu);font-size:.88rem;margin:.15rem 0}.fl{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}.fl>*{width:auto;flex:1;min-width:130px}
+.kb{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:.8rem;overflow-x:auto;padding-bottom:.5rem}
+.col{background:color-mix(in srgb,var(--ln) 35%,transparent);border-radius:12px;padding:.6rem;display:grid;gap:.6rem;align-content:start}
+.col h3{font-size:.9rem;color:var(--mu)}.col .card{padding:.7rem}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;padding:1rem;z-index:20;overflow:auto}
+#ov.on{display:grid}#md{width:min(560px,100%);max-height:92vh;overflow:auto}
+#toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.5rem 1rem;border-radius:8px;display:none;z-index:30}
+@media(max-width:800px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--ln)}aside nav{flex-direction:row;overflow-x:auto;margin:0;width:100%;order:3}.nv{white-space:nowrap}.me{margin:0 0 0 auto;display:flex;align-items:center}}
+.tl{border-left:3px solid var(--br);margin-left:.4rem;padding-left:1rem;display:grid;gap:.7rem}.tl>div{position:relative}.tl>div::before{content:"";position:absolute;left:-1.45rem;top:.45rem;width:10px;height:10px;border-radius:50%;background:var(--br)}.fc{border-style:dashed}aside{overflow-y:auto}table{width:100%;border-collapse:collapse}td,th{padding:.4rem .5rem;border-bottom:1px solid var(--ln);text-align:right}th:first-child,td:first-child{text-align:left}[aria-pressed=true].btn.alt{background:var(--br);color:var(--bi)}@media print{aside,.btn,#toast{display:none!important}.app{display:block}}
+.plogo{width:44px;height:44px;border-radius:10px;object-fit:cover}.pimg{width:100%;max-height:220px;object-fit:cover;border-radius:12px}.ph{width:44px;height:44px;border-radius:10px;background:var(--br);color:var(--bi);display:grid;place-items:center;font:700 1.1rem Sora,sans-serif}
+</style></head><body>
+<div id="login" hidden><div class="login"><div class="logo">APONIDO<b>.</b> Technologies</div><p class="mu">Internal workspace – authorised team members only.</p>
+<div class="card"><div class="tabs"><button class="btn alt" id="tl" aria-pressed="true">Login</button><button class="btn alt" id="tr" aria-pressed="false">Request access</button></div><form id="af" novalidate></form><p class="err" id="am" role="status"></p></div></div></div>
+<div class="app" id="app" hidden><aside><div class="logo">APONIDO<b>.</b></div><nav id="nav" aria-label="Main"></nav>
+<div class="me"><span id="who"></span><span><button class="btn alt sm" data-a="theme">Theme</button> <button class="btn alt sm" data-a="logout">Log out</button></span></div></aside><main id="main"></main></div>
+<div id="ov"><div id="md" class="card" role="dialog" aria-modal="true"></div></div><div id="toast" role="status"></div>
 <script>
 (function(){
-  document.getElementById('y').textContent = new Date().getFullYear();
-  var root = document.documentElement, btn = document.getElementById('theme');
-  try { var s = localStorage.getItem('aponido-theme'); if (s) root.setAttribute('data-theme', s); } catch(e){}
-  btn.addEventListener('click', function(){
-    var dark = root.getAttribute('data-theme') === 'dark' ||
-      (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
-    var next = dark ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('aponido-theme', next); } catch(e){}
-  });
-  function route(){
-    var h = location.hash.slice(1), views = ['founders','team','clients','login','portal','setup'];
-    var show = views.indexOf(h) > -1 ? h : 'home';
-    ['home'].concat(views).forEach(function(v){ document.getElementById('v-'+v).hidden = (v !== show); });
-    if (show !== 'home') { window.scrollTo(0,0); return; }
-    var t = h && document.getElementById(h);
-    if (t) t.scrollIntoView(); else window.scrollTo(0,0);
-  }
-  var $=function(i){return document.getElementById(i)}, msg=$('authmsg');
-/*LOCAL-START*/
-  var LOCAL=false, LS='aponido-local';
-  function ld0(){try{return JSON.parse(localStorage.getItem(LS))||{u:[],s:null,n:1};}catch(e){return {u:[],s:null,n:1};}}
-  var SEED=[{name:'Rohit Kushwah',email:'rohitsinghkushwahji@gmail.com',salt:'39f7171dbc7b8b0b916385af9f556d0a',pw:'019158c6945559454980f3c912ae3a6cb7907dfca2d44e8886287c10fe636d55',title:'Founder'},
-    {name:'Lakshya Gupta',email:'guptalakshya564@gmail.com',salt:'667a352744a83b49bd4c24b27009ea46',pw:'19110322064d7799c563a96bfacf0f7774f1a0f4a084588dc053e2326e9c085c',title:'Co-founder'}];
-  function ld(){var d=ld0();SEED.forEach(function(x){var u=d.u.filter(function(y){return y.email===x.email;})[0];
-    if(!u){u={id:d.n++,email:x.email};d.u.push(u);}
-    u.name=x.name;u.salt=x.salt;u.pw=x.pw;u.role='founder';u.title=x.title;u.ok=true;});return d;}
-  function sv(d){localStorage.setItem(LS,JSON.stringify(d));}
-  function hx(pw,salt){var enc=new TextEncoder();
-    return crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']).then(function(k){
-      return crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:150000,hash:'SHA-256'},k,256);
-    }).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0');}).join('');});}
-  function rnd(){var a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a).map(function(x){return x.toString(16).padStart(2,'0');}).join('');}
-  function bad(m){return Promise.reject(new Error(m));}
-  function local(path,b){
-    b=b||{};var d=ld(),nn=$('localnote');d.p=d.p||[];
-    if(nn)nn.innerHTML='Test mode: accounts are saved only in this browser ('+d.u.length+' saved here, '+d.u.filter(function(x){return x.role==='founder';}).length+' of 2 founders). <a href="#setup">Founder setup</a>. For the live website, run server.py.';
-    var me=d.u.filter(function(x){return x.id===d.s;})[0]||null;
-    var email=String(b.email||'').trim().toLowerCase(),name=String(b.name||'').trim(),pw=String(b.password||'');
-    function pub(u){return {name:u.name,email:u.email,role:u.role,title:u.title};}
-    if(path==='/api/me')return Promise.resolve({user:me&&pub(me)});
-    if(path==='/api/pending'){if(!me||me.role!=='founder')return bad('Founders only.');
-      return Promise.resolve({pending:d.u.filter(function(x){return x.role==='employee'&&!x.ok;}).map(function(x){return {id:x.id,name:x.name,email:x.email,phone:x.phone,title:x.title};})});}
-    if(path==='/api/approve'){if(!me||me.role!=='founder')return bad('Founders only.');
-      d.u.forEach(function(x){if(x.id===b.id&&x.role==='employee')x.ok=true;});sv(d);return Promise.resolve({ok:1});}
-    if(path==='/api/projects'){if(!me)return bad('Please log in.');
-      var cl=function(e){var c=d.u.filter(function(x){return x.email===e;})[0];return c?c.name:e;};
-      var ps=d.p.filter(function(q){return me.role==='client'?q.client===me.email:true;}).map(function(q){return {id:q.id,name:q.name,ms:q.ms,upd:q.upd,clientName:cl(q.client)};});
-      return Promise.resolve({projects:ps,clients:me.role==='client'?[]:d.u.filter(function(x){return x.role==='client';}).map(function(x){return {email:x.email,name:x.name};})});}
-    if(path==='/api/project-add'){if(!me||me.role==='client')return bad('Team only.');
-      var lines=String(b.ms||'').split('\n').map(function(x){return x.trim();}).filter(Boolean).slice(0,20);
-      if(!String(b.name||'').trim()||!b.client||!lines.length)return bad('Enter client, project name and at least one milestone.');
-      d.p.push({id:d.n++,client:b.client,name:String(b.name).trim(),ms:lines.map(function(t){return {t:t,s:'todo'};}),upd:Date.now()});sv(d);return Promise.resolve({ok:1});}
-    if(path==='/api/milestone'){if(!me||me.role==='client')return bad('Team only.');
-      d.p.forEach(function(q){if(q.id===b.id&&q.ms[b.i]&&['todo','doing','done'].indexOf(b.s)>-1){q.ms[b.i].s=b.s;if(b.s==='done')q.ms[b.i].d=Date.now();else delete q.ms[b.i].d;q.upd=Date.now();}});sv(d);return Promise.resolve({ok:1});}
-    if(path==='/api/project-delete'){if(!me||me.role!=='founder')return bad('Founders only.');
-      d.p=d.p.filter(function(q){return q.id!==b.id;});sv(d);return Promise.resolve({ok:1});}
-    if(path==='/api/reject'){if(!me||me.role!=='founder')return bad('Founders only.');
-      d.u=d.u.filter(function(x){return !(x.id===b.id&&x.role==='employee'&&!x.ok);});sv(d);return Promise.resolve({ok:1});}
-    if(path==='/api/logout'){d.s=null;sv(d);return Promise.resolve({ok:1});}
-    if(path==='/api/register'){
-      if((b.portal!=='client'&&b.portal!=='staff')||!name||email.indexOf('@')<1||pw.length<8)return bad('Enter name, valid email and a password of 8+ characters.');
-      if(d.u.some(function(x){return x.email===email;}))return bad('This email is already registered.');
-      var phone=String(b.phone||'').trim(),desig=String(b.designation||'').trim();
-      if(b.portal==='staff'&&(phone.replace(/\D/g,'').length<7||!desig))return bad('Enter your phone number and role / designation.');
-      var salt=rnd(),role=b.portal==='client'?'client':'employee';
-      return hx(pw,salt).then(function(h){var nu={id:d.n++,name:name,email:email,salt:salt,pw:h,role:role,ok:role==='client'};
-        if(role==='employee'){nu.phone=phone;nu.title=desig;}d.u.push(nu);sv(d);
-        return {message:role==='client'?'Account created. You can log in now.':'Request sent. You can log in after a founder approves you.'};});}
-    if(path==='/api/login'){
-      var u=d.u.filter(function(x){return x.email===email;})[0];
-      if(!u)return bad('No account found for this email. Please register first (founders: use Founder setup).');
-      return hx(pw,u.salt).then(function(h){
-        if(h!==u.pw)throw new Error('Wrong password for this email.');
-        if((b.portal==='client')!==(u.role==='client'))throw new Error(u.role==='client'?'This is a client account. Use the Client portal.':'This is a company account. Use the Company portal.');
-        if(!u.ok)throw new Error('Your account is waiting for founder approval.');
-        d.s=u.id;sv(d);return {ok:1};});}
-    if(path==='/api/setup'){
-      var fs=d.u.filter(function(x){return x.role==='founder';}),t=b.title==='Co-founder'?'Co-founder':'Founder';
-      if(fs.length>=2)return bad('Setup is locked. Both founder accounts already exist.');
-      if(fs.some(function(x){return x.title===t;}))return bad('The '+t+' account already exists.');
-      if(!name||email.indexOf('@')<1||pw.length<10)return bad('Enter name, valid email and a password of 10+ characters.');
-      if(pw!==b.password2)return bad('Passwords do not match.');
-      if(d.u.some(function(x){return x.email===email;}))return bad('This email is already registered.');
-      var s2=rnd();return hx(pw,s2).then(function(h){d.u.push({id:d.n++,name:name,email:email,salt:s2,pw:h,role:'founder',title:t,ok:true});sv(d);
-        return {message:t+' account created for '+name+'.'};});}
-    return bad('Not found.');
-  }
-/*LOCAL-END*/
-  function api(path,body){
-    if(LOCAL)return local(path,body);
-    return fetch(path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
-      .then(function(r){return r.json().then(function(j){if(!r.ok){var er=new Error(j.error||'Request failed.');er.server=true;throw er;}return j;});})
-      .catch(function(e){if(e.server)throw e;LOCAL=true;$('localnote').hidden=false;return local(path,body);});
-  }
-  function noServer(e){msg.textContent=(e&&e.message&&e.message!=='Failed to fetch'&&!/JSON|Unexpected/.test(e.message))?e.message:'Login needs the Aponido server to be running. Start server.py and open the site from it.';}
-  document.querySelectorAll('[data-portal]').forEach(function(box){
-    var portal=box.getAttribute('data-portal'), mode='login';
-    var tabs=document.createElement('div');tabs.className='tabs';
-    tabs.innerHTML='<button type="button" aria-pressed="true">Login</button><button type="button" aria-pressed="false">Register</button>';
-    var f=document.createElement('form');f.noValidate=true;
-    function draw(){
-      f.innerHTML=(mode==='register'?'<label>Full name<input name="name" autocomplete="name" required></label>':'')+
-        '<label>Email<input name="email" type="email" autocomplete="email" required></label>'+
-        (mode==='register'&&portal==='staff'?'<label>Phone<input name="phone" type="tel" autocomplete="tel" required></label><label>Role / designation<input name="designation" placeholder="e.g. Web developer" required></label>':'')+
-        '<label>Password<input name="password" type="password" minlength="8" autocomplete="'+(mode==='login'?'current-password':'new-password')+'" required></label>'+
-        '<button class="btn" type="submit">'+(mode==='login'?'Log in':'Create account')+'</button>';
-      tabs.children[0].setAttribute('aria-pressed',mode==='login');tabs.children[1].setAttribute('aria-pressed',mode==='register');
-    }
-    tabs.children[0].onclick=function(){mode='login';draw();};tabs.children[1].onclick=function(){mode='register';draw();};
-    f.addEventListener('submit',function(ev){
-      ev.preventDefault();msg.textContent='Please wait…';
-      var d={portal:portal};new FormData(f).forEach(function(v,k){d[k]=v;});
-      api(mode==='login'?'/api/login':'/api/register',d).then(function(j){
-        if(mode==='login'){location.hash='#portal';loadMe();} else {msg.textContent=j.message;mode='login';draw();}
-      }).catch(noServer);
-    });
-    box.appendChild(tabs);box.appendChild(f);draw();
-  });
-  (function(){var box=$('setupbox'),f=document.createElement('form');f.noValidate=true;
-    f.innerHTML='<label>Full name<input name="name" required></label><label>Email<input name="email" type="email" required></label>'+
-      '<label>Role<select name="title"><option>Founder</option><option>Co-founder</option></select></label>'+
-      '<label>Password (10+ characters)<input name="password" type="password" minlength="10" autocomplete="new-password" required></label>'+
-      '<label>Repeat password<input name="password2" type="password" autocomplete="new-password" required></label>'+
-      '<button class="btn" type="submit">Create account</button>';
-    f.addEventListener('submit',function(ev){ev.preventDefault();var m=$('setupmsg');m.textContent='Please wait…';
-      var d={};new FormData(f).forEach(function(v,k){d[k]=v;});
-      api('/api/setup',d).then(function(j){m.textContent=j.message+' Create the other one too, or go to Login.';f.reset();})
-        .catch(function(e){m.textContent=e.message==='Not found.'?'Setup is only for test mode. With server.py use: python server.py add-founder':e.message;});});
-    box.appendChild(f);})();
-  function pct(p){var n=p.ms.length,t=0;if(!n)return 0;p.ms.forEach(function(m){t+=m.s==='done'?1:(m.s==='doing'?.5:0);});return Math.round(t/n*100);}
-  function el(tag,txt,cls){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e;}
-  function projCard(p,u){
-    var staff=u.role!=='client',c=el('div',null,'proj'),pc=pct(p);
-    c.appendChild(el('h4',p.name+(staff?' \u2013 '+p.clientName:'')));
-    var l=el('p',pc+'% complete');l.style.fontWeight='600';c.appendChild(l);
-    var bar=el('div',null,'bar');bar.setAttribute('role','progressbar');bar.setAttribute('aria-valuenow',pc);bar.setAttribute('aria-valuemin',0);bar.setAttribute('aria-valuemax',100);
-    var i=document.createElement('i');i.style.width=pc+'%';bar.appendChild(i);c.appendChild(bar);
-    var ul=el('ul',null,'ms');
-    p.ms.forEach(function(m,k){var li=document.createElement('li'),lab=el('span',m.t);lab.style.flex='1';li.appendChild(lab);
-      if(staff){var sel=document.createElement('select');
-        [['todo','Not started'],['doing','In progress'],['done','Done']].forEach(function(o){var op=el('option',o[1]);op.value=o[0];if(m.s===o[0])op.selected=true;sel.appendChild(op);});
-        sel.onchange=function(){api('/api/milestone',{id:p.id,i:k,s:sel.value}).then(function(){loadProjects(u);});};li.appendChild(sel);}
-      else li.appendChild(el('span',m.s==='done'?'\u2713 Done':(m.s==='doing'?'\u25D0 In progress':'\u25CB Not started')));
-      ul.appendChild(li);});
-    c.appendChild(ul);
-    c.appendChild(el('p','Last updated: '+new Date(p.upd).toLocaleDateString(),'role'));
-    if(u.role==='founder'){var del=el('button','Delete project','btn alt');del.type='button';
-      del.onclick=function(){if(confirm('Delete this project?'))api('/api/project-delete',{id:p.id}).then(function(){loadProjects(u);});};c.appendChild(del);}
-    return c;
-  }
-  function projForm(clients,u){
-    var f=el('form',null,'proj');f.noValidate=true;
-    if(!clients.length){f.appendChild(el('p','No client accounts yet. A client must register in the Client portal first.'));return f;}
-    var lc=el('label','Client'),s=document.createElement('select');s.name='client';
-    clients.forEach(function(c){var o=el('option',c.name+' ('+c.email+')');o.value=c.email;s.appendChild(o);});lc.appendChild(s);f.appendChild(lc);
-    var ln=el('label','Project name'),n=document.createElement('input');n.name='name';n.required=true;ln.appendChild(n);f.appendChild(ln);
-    var lm=el('label','Milestones (one per line)'),t=document.createElement('textarea');t.name='ms';t.rows=5;t.value='Discuss\nDesign\nBuild\nLaunch and support';lm.appendChild(t);f.appendChild(lm);
-    var b=el('button','Add project','btn');b.type='submit';f.appendChild(b);var out=el('p',null);out.setAttribute('role','status');f.appendChild(out);
-    f.addEventListener('submit',function(ev){ev.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=v;});
-      api('/api/project-add',d).then(function(){loadProjects(u);}).catch(function(e){out.textContent=e.message;});});
-    return f;
-  }
-  function stats(ps){var tot=0,done=0,doing=0,sum=0;
-    ps.forEach(function(p){sum+=pct(p);tot+=p.ms.length;p.ms.forEach(function(m){if(m.s==='done')done++;else if(m.s==='doing')doing++;});});
-    return {projects:ps.length,tot:tot,done:done,doing:doing,avg:ps.length?Math.round(sum/ps.length):0};}
-  function statGrid(st){var g=el('div',null,'stats');
-    [[st.avg+'%','Overall progress'],[st.done+' / '+st.tot,'Milestones done'],[st.doing,'In progress'],[st.projects,'Projects']].forEach(function(x){
-      var c=el('div',null,'stat');c.appendChild(el('strong',x[0]));c.appendChild(el('span',x[1]));g.appendChild(c);});return g;}
-  function achievements(ps){var w=document.createElement('div'),st=stats(ps),chips=el('div',null,'chips'),items=[];
-    w.appendChild(el('h3','Achievements'));
-    if(st.done>=1)chips.appendChild(el('span','\u2605 First milestone completed','chip'));
-    if(st.tot&&st.avg>=50)chips.appendChild(el('span','\u2605 Halfway there','chip'));
-    if(ps.some(function(p){return pct(p)===100;}))chips.appendChild(el('span','\u2605 Project delivered','chip'));
-    if(chips.children.length)w.appendChild(chips);
-    ps.forEach(function(p){p.ms.forEach(function(m){if(m.s==='done')items.push({t:p.name+': '+m.t,d:m.d});});});
-    if(!items.length)w.appendChild(el('p','No milestones completed yet. They will be listed here as the team finishes them.'));
-    else{var ul=el('ul',null,'ms');items.forEach(function(x){var li=document.createElement('li');li.appendChild(el('span','\u2713 '+x.t));li.appendChild(el('span',x.d?new Date(x.d).toLocaleDateString():''));ul.appendChild(li);});w.appendChild(ul);}
-    return w;}
-  function loadProjects(u){
-    var box=$('proj');
-    api('/api/projects').then(function(j){
-      box.textContent='';var staff=u.role!=='client';
-      box.appendChild(el('h3',staff?'Client projects':'Your project progress'));
-      if(staff){box.appendChild(projForm(j.clients||[],u));
-        if(!j.projects.length)box.appendChild(el('p','No projects yet. Add one above.'));
-        j.projects.forEach(function(p){box.appendChild(projCard(p,u));});return;}
-      var ps=j.projects,sample=false;
-      if(!ps.length){sample=true;box.appendChild(el('p','No project has been added to your account yet. Here is a sample of how your dashboard will look once the team adds it.'));
-        ps=[{id:0,name:'Sample: Company website',clientName:'',upd:Date.now(),ms:[{t:'Discuss',s:'done'},{t:'Design',s:'done'},{t:'Build',s:'doing'},{t:'Launch and support',s:'todo'}]}];}
-      var wrap=el('div',null,sample?'sample':'');
-      wrap.appendChild(statGrid(stats(ps)));
-      ps.forEach(function(p){wrap.appendChild(projCard(p,u));});
-      wrap.appendChild(achievements(ps));
-      box.appendChild(wrap);
-    }).catch(function(){});
-  }
-  function loadMe(){
-    api('/api/me').then(function(j){
-      var u=j.user;$('navlogin').textContent=u?'My portal':'Login';$('navlogin').setAttribute('href',u?'#portal':'#login');
-      if(!u){if(location.hash==='#portal')location.hash='#login';return;}
-      $('pt').textContent='Welcome, '+u.name;
-      $('ps').textContent=u.role==='client'?'Client account · '+u.email:(u.role==='founder'?(u.title||'Founder'):(u.title?u.title+' (Employee)':'Employee'))+' account · '+u.email;
-      $('pend').textContent='';loadProjects(u);
-      if(u.role==='founder'){api('/api/pending').then(function(p){
-        var h=document.createElement('h3');h.textContent='Employee accounts waiting for approval';$('pend').appendChild(h);
-        if(!p.pending.length){var e=document.createElement('p');e.textContent='No pending requests.';$('pend').appendChild(e);}
-        p.pending.forEach(function(x){var row=document.createElement('p');row.textContent=x.name+' ('+x.email+(x.phone?', '+x.phone:'')+(x.title?', '+x.title:'')+') ';
-          var b=document.createElement('button');b.className='btn';b.textContent='Approve';b.type='button';
-          b.onclick=function(){api('/api/approve',{id:x.id}).then(loadMe);};row.appendChild(b);
-          var r=document.createElement('button');r.className='btn alt';r.textContent='Reject';r.type='button';r.style.marginLeft='.5rem';
-          r.onclick=function(){api('/api/reject',{id:x.id}).then(loadMe);};row.appendChild(r);$('pend').appendChild(row);});
-      });}
-    }).catch(function(){});
-  }
-  $('lo').onclick=function(){api('/api/logout',{}).then(function(){location.hash='#login';loadMe();});};
-  loadMe();
-  window.addEventListener('hashchange', route);
-  route();
-  document.getElementById('f').addEventListener('submit', function(ev){
-    ev.preventDefault();
-    var n = document.getElementById('n').value.trim(),
-        e = document.getElementById('e').value.trim(),
-        m = document.getElementById('m').value.trim(),
-        out = document.getElementById('msg');
-    if (!n || !m || !/^\S+@\S+\.\S+$/.test(e)) {
-      out.style.color = 'inherit';
-      out.textContent = 'Please enter your name, a valid email and a short message.';
-      return;
-    }
-    var body = 'Name: ' + n + '\nEmail: ' + e + '\n\n' + m;
-    window.location.href = 'mailto:hello@aponido.com?subject=' + encodeURIComponent('Project enquiry from ' + n) + '&body=' + encodeURIComponent(body);
-    out.style.color = '';
-    out.textContent = 'Opening your email app to send this message.';
-  });
+var $=function(i){return document.getElementById(i)},LS='aponido-local',WS='aponido-ws';
+var SEED=[{name:'Rohit Kushwah',email:'rohitsinghkushwahji@gmail.com',salt:'39f7171dbc7b8b0b916385af9f556d0a',pw:'019158c6945559454980f3c912ae3a6cb7907dfca2d44e8886287c10fe636d55',title:'Founder'},
+{name:'Lakshya Gupta',email:'guptalakshya564@gmail.com',salt:'596c67dd333b03056e91125950fd8656',pw:'d01a8b6b0d1c225428289c871ce53b598cfd6d0523457e27474a87dbe17eac5e',title:'Co-founder'}];
+var ST=['todo','progress','review','done'],SL={todo:'To Do',progress:'In Progress',review:'Review',done:'Completed'};
+var PS=['Planning','Not Started','In Progress','Under Review','Completed','On Hold'],PR=['Low','Medium','High','Urgent'];
+var CATS=['AI Development','Software Development','Web Development','Mobile Applications','Robotics Research','Hardware Research','Internal Operations','Research & Development'];
+var HZ=['Short-term goal','Monthly target','Quarterly goal','Long-term vision','Product milestone'];
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ld(){var d;try{d=JSON.parse(localStorage.getItem(LS))}catch(e){}d=d||{u:[],s:null,n:1};
+ SEED.forEach(function(x){var u=d.u.filter(function(y){return y.email===x.email})[0];if(!u){u={id:d.n++,email:x.email};d.u.push(u)}u.name=x.name;u.salt=x.salt;u.pw=x.pw;u.role='founder';u.title=x.title;u.ok=true});
+ d.u=d.u.filter(function(u){return u.role!=='client'});return d}
+function sv(d){try{localStorage.setItem(LS,JSON.stringify(d))}catch(e){}}
+var W;function lw(){try{W=JSON.parse(localStorage.getItem(WS))}catch(e){}W=W||{};['projects','tasks','reports','notices','roadmap','log','rev','exp','usr','ms','fc'].forEach(function(k){W[k]=W[k]||[]});W.goals=W.goals||{};if(!W.prods||!W.prods.length)W.prods=['WorkHive','TypeHive','Digital Store'];W.n=W.n||1;if(!W.products){W.products=W.prods.map(function(n){return{id:W.n++,name:n,logo:'',image:'',desc:'',cat:'',features:[],launch:'',ver:'',status:'',prog:0,price:'',mgr:0,team:[],tech:'',links:[],hist:[{t:'Added to portfolio',at:new Date().toISOString(),by:'System'}],arch:false}})}W.prods=W.products.map(function(p){return p.name})}
+function sw(){try{localStorage.setItem(WS,JSON.stringify(W))}catch(e){toast('Could not save (storage full or blocked).')}}
+function hx(pw,salt){var e=new TextEncoder();return crypto.subtle.importKey('raw',e.encode(pw),'PBKDF2',false,['deriveBits']).then(function(k){return crypto.subtle.deriveBits({name:'PBKDF2',salt:e.encode(salt),iterations:150000,hash:'SHA-256'},k,256)}).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
+function rnd(){var a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},2800)}
+var D,me,view='dash',mode='login';
+function users(){return D.u.filter(function(u){return u.ok})}
+function UN(id){var u=D.u.filter(function(x){return x.id===id})[0];return u?u.name:'—'}
+function mgr(){return me.role==='founder'}function isF(){return me.title==='Founder'}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function lg(t){W.log.unshift({t:t,by:me.name,at:new Date().toISOString()});W.log=W.log.slice(0,60)}
+function P(){return mgr()?W.projects:W.projects.filter(function(p){return p.leader===me.id||p.team.indexOf(me.id)>-1})}
+function T(){return mgr()?W.tasks:W.tasks.filter(function(t){return t.assignee===me.id})}
+function late(t){return t.status!=='done'&&t.due&&t.due<today()}
+function PN(id){var p=W.projects.filter(function(x){return x.id===id})[0];return p?p.name:'—'}
+/* ---------- auth ---------- */
+function drawAuth(){var r=mode==='register';$('tl').setAttribute('aria-pressed',!r);$('tr').setAttribute('aria-pressed',r);
+ $('af').innerHTML=(r?'<label>Full name<input name="name" autocomplete="name"></label>':'')+'<label>Email<input name="email" type="email" autocomplete="email"></label>'+(r?'<label>Phone<input name="phone" type="tel"></label><label>Role / designation<input name="desig"></label>':'')+'<label>Password'+(r?' (8+ characters)':'')+'<input name="password" type="password" autocomplete="'+(r?'new-password':'current-password')+'"></label><button class="btn">'+(r?'Request access':'Log in')+'</button>';$('am').textContent=''}
+$('tl').onclick=function(){mode='login';drawAuth()};$('tr').onclick=function(){mode='register';drawAuth()};
+$('af').addEventListener('submit',function(ev){ev.preventDefault();var b={};new FormData(ev.target).forEach(function(v,k){b[k]=String(v).trim()});var m=$('am');b.email=(b.email||'').toLowerCase();D=ld();
+ if(mode==='register'){if(!b.name||b.email.indexOf('@')<1||b.password.length<8||!b.desig||b.phone.replace(/\D/g,'').length<7){m.textContent='Fill every field; password needs 8+ characters.';return}
+  if(D.u.some(function(u){return u.email===b.email})){m.textContent='This email is already registered.';return}
+  var s=rnd();hx(b.password,s).then(function(h){D.u.push({id:D.n++,name:b.name,email:b.email,phone:b.phone,title:b.desig,salt:s,pw:h,role:'employee',ok:false});sv(D);mode='login';drawAuth();$('am').textContent='Request sent. You can log in once the Founder approves it.'});return}
+ var u=D.u.filter(function(x){return x.email===b.email})[0];if(!u){m.textContent='Invalid email or password.';return}
+ m.textContent='Please wait…';hx(b.password||'',u.salt).then(function(h){if(h!==u.pw){m.textContent='Invalid email or password.';return}if(!u.ok){m.textContent='Your account is waiting for Founder approval.';return}D.s=u.id;sv(D);boot()})});
+function boot(){D=ld();lw();me=D.u.filter(function(u){return u.id===D.s&&u.ok})[0];$('login').hidden=!!me;$('app').hidden=!me;if(!me){drawAuth();return}
+ $('who').textContent=me.name+' · '+(mgr()?me.title:'Employee');var items=[['dash','Dashboard'],['projects','Projects'],['tasks','Tasks'],['prods','Products'],['team','Team'],['reports','Daily Reports'],['notices','Announcements']];if(mgr()){items.push(['roadmap','Roadmap']);[['xov','Company Overview'],['xrev','Revenue Analytics'],['xexp','Expense Management'],['xpl','Profit & Loss'],['xusr','User Analytics'],['xprod','Product Performance'],['xms','Milestones'],['xgoal','Company Goals'],['xgrow','Growth Tracker'],['xfc','Financial Forecast'],['xrpt','Reports']].forEach(function(i){items.push(i)})}
+ $('nav').innerHTML=items.map(function(i){return'<button class="nv" data-a="nav" data-id="'+i[0]+'">'+i[1]+'</button>'}).join('');render()}
+/* ---------- views ---------- */
+function bar(p){return'<div class="bar" role="progressbar" aria-valuenow="'+p+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+p+'%"></i></div>'}
+function empty(t){return'<p class="mu">'+t+'</p>'}
+function render(){[].forEach.call(document.querySelectorAll('.nv'),function(b){b.setAttribute('aria-current',b.dataset.id===(view==='pd'?'prods':view))});var m=$('main');
+ try{m.innerHTML=(Object.assign({dash:vDash,projects:vProj,tasks:vTask,team:vTeam,reports:vRep,notices:vNot,roadmap:vRoad},XV))[view]()}catch(e){m.innerHTML='<p class="err">Something went wrong loading this page.</p>'}}
+function vDash(){var ps=P(),ts=T(),t0=today(),wk=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
+ var st=[['Total projects',ps.length],['Active projects',ps.filter(function(p){return p.status==='In Progress'}).length],['Completed projects',ps.filter(function(p){return p.status==='Completed'}).length],['Pending tasks',ts.filter(function(t){return t.status!=='done'}).length],['Overdue tasks',ts.filter(late).length],['Employees',users().filter(function(u){return u.role==='employee'}).length],["Today's tasks",ts.filter(function(t){return t.due===t0&&t.status!=='done'}).length]];
+ var up=ts.filter(function(t){return t.status!=='done'&&t.due>=t0&&t.due<=wk}).map(function(t){return{n:t.title,d:t.due,k:'Task'}}).concat(ps.filter(function(p){return p.status!=='Completed'&&p.due>=t0&&p.due<=wk}).map(function(p){return{n:p.name,d:p.due,k:'Project'}})).sort(function(a,b){return a.d<b.d?-1:1});
+ var done=ts.filter(function(t){return t.status==='done'}).length,rate=ts.length?Math.round(done/ts.length*100):0,prate=ps.length?Math.round(ps.filter(function(p){return p.status==='Completed'}).length/ps.length*100):0;
+ return'<div class="hd"><h2>Welcome, '+esc(me.name.split(' ')[0])+'</h2></div><div class="stats">'+st.map(function(s){return'<div class="card stat"><b>'+s[1]+'</b><span>'+s[0]+'</span></div>'}).join('')+'</div><div class="grid2"><div class="card"><h3>Project progress</h3><div class="list">'+(ps.length?ps.map(function(p){return'<div><div class="row"><span>'+esc(p.name)+'</span><span class="mu">'+p.progress+'%</span></div>'+bar(p.progress)+'</div>'}).join(''):empty('No projects yet.'))+'</div></div>'+
+ '<div class="card"><h3>Upcoming deadlines (7 days)</h3><div class="list">'+(up.length?up.map(function(u){return'<div class="row"><span>'+esc(u.n)+' <span class="tg">'+u.k+'</span></span><span class="mu">'+u.d+'</span></div>'}).join(''):empty('Nothing due this week.'))+'</div></div>'+
+ '<div class="card"><h3>Performance</h3><p class="mu">Task completion</p>'+bar(rate)+'<p class="mu">'+rate+'% ('+done+' of '+ts.length+')</p><p class="mu">Project completion</p>'+bar(prate)+'<p class="mu">'+prate+'%</p></div>'+
+ '<div class="card"><h3>Recent activity</h3><div class="list">'+(W.log.length?W.log.slice(0,8).map(function(l){return'<div><span>'+esc(l.t)+'</span><p class="mu">'+esc(l.by)+' · '+new Date(l.at).toLocaleString()+'</p></div>'}).join(''):empty('No activity yet.'))+'</div></div></div>'}
+function opts(a,sel){return a.map(function(x){var v=x[0]!=null&&Array.isArray(x)?x[0]:x,l=Array.isArray(x)?x[1]:x;return'<option value="'+esc(v)+'"'+(String(v)===String(sel)?' selected':'')+'>'+esc(l)+'</option>'}).join('')}
+function vProj(){var q=(vProj.q||'').toLowerCase(),s=vProj.s||'',ps=P().filter(function(p){return(!q||(p.name+p.desc).toLowerCase().indexOf(q)>-1)&&(!s||p.status===s)});
+ return'<div class="hd"><h2>Projects</h2>'+(mgr()?'<button class="btn" data-a="newP">New project</button>':'')+'</div><div class="fl"><input id="fq" placeholder="Search projects" value="'+esc(vProj.q||'')+'" aria-label="Search"><select id="fs" aria-label="Status"><option value="">All statuses</option>'+opts(PS,s)+'</select></div><div class="grid2">'+
+ (ps.length?ps.map(function(p){return'<div class="card"><div class="row"><h3>'+esc(p.name)+'</h3><span><span class="tg">'+p.status+'</span><span class="tg '+p.prio+'">'+p.prio+'</span></span></div><p class="mu">'+esc(p.cat)+' · Lead: '+esc(UN(p.leader))+' · '+p.start+' → '+p.due+'</p><p>'+esc(p.desc)+'</p>'+bar(p.progress)+'<p class="mu">'+p.progress+'% · Team: '+(p.team.map(UN).join(', ')||'—')+'</p>'+(mgr()?'<button class="btn alt sm" data-a="editP" data-id="'+p.id+'">Edit</button> ':'')+(isF()?'<button class="btn bad sm" data-a="delP" data-id="'+p.id+'">Delete</button>':'')+'</div>'}).join(''):empty(mgr()?'No projects yet. Create the first one.':'You are not on any projects yet.'))+'</div>'}
+function vTask(){var q=(vTask.q||'').toLowerCase(),pr=vTask.p||'',ts=T().filter(function(t){return(!q||t.title.toLowerCase().indexOf(q)>-1)&&(!pr||t.prio===pr)});
+ return'<div class="hd"><h2>Tasks</h2>'+(mgr()?'<button class="btn" data-a="newT">New task</button>':'')+'</div><div class="fl"><input id="tq" placeholder="Search tasks" value="'+esc(vTask.q||'')+'" aria-label="Search"><select id="tp" aria-label="Priority"><option value="">All priorities</option>'+opts(PR,pr)+'</select></div><div class="kb">'+
+ ST.map(function(s){var c=ts.filter(function(t){return t.status===s});return'<div class="col"><h3>'+SL[s]+' ('+c.length+')</h3>'+c.map(function(t){return'<div class="card"><b>'+esc(t.title)+'</b><p class="mu">'+esc(PN(t.project))+' · '+esc(UN(t.assignee))+'</p><span class="tg '+t.prio+'">'+t.prio+'</span>'+(t.due?'<span class="tg '+(late(t)?'late':'')+'">'+(late(t)?'Overdue ':'')+t.due+'</span>':'')+'<div class="row" style="margin-top:.4rem"><span><button class="btn alt sm" data-a="mv" data-id="'+t.id+'" data-d="-1" aria-label="Move back">◀</button> <button class="btn alt sm" data-a="mv" data-id="'+t.id+'" data-d="1" aria-label="Move forward">▶</button></span><button class="btn sm" data-a="openT" data-id="'+t.id+'">Open</button></div></div>'}).join('')+'</div>'}).join('')+'</div>'}
+function vTeam(){var us=users(),pend=D.u.filter(function(u){return!u.ok&&u.role==='employee'});
+ return'<div class="hd"><h2>Team</h2></div>'+(isF()&&pend.length?'<div class="card" style="margin-bottom:1rem"><h3>Access requests</h3><div class="list">'+pend.map(function(u){return'<div class="row"><span>'+esc(u.name)+' <span class="mu">'+esc(u.email)+' · '+esc(u.title)+' · '+esc(u.phone)+'</span></span><span><button class="btn sm" data-a="approve" data-id="'+u.id+'">Approve</button> <button class="btn alt sm" data-a="reject" data-id="'+u.id+'">Reject</button></span></div>'}).join('')+'</div></div>':'')+
+ '<div class="grid2">'+us.map(function(u){var at=W.tasks.filter(function(t){return t.assignee===u.id&&t.status!=='done'}).length,pc=W.projects.filter(function(p){return p.leader===u.id||p.team.indexOf(u.id)>-1}).length;return'<div class="card"><div class="row"><h3>'+esc(u.name)+'</h3><span class="tg">'+(u.role==='founder'?esc(u.title):'Employee')+'</span></div><p class="mu">'+esc(u.role==='employee'?u.title:'Leadership')+'</p><p class="mu">Projects: '+pc+' · Active tasks: '+at+' · Status: '+(at?'Working':'Available')+'</p>'+(isF()&&u.role==='employee'?'<button class="btn bad sm" data-a="removeU" data-id="'+u.id+'">Remove</button>':'')+'</div>'}).join('')+'</div>'+(isF()?'<p class="mu">To add an employee, ask them to use “Request access” on the login screen, then approve them here.</p>':'')}
+function vRep(){var rs=W.reports.filter(function(r){return mgr()||r.by===me.id});return'<div class="hd"><h2>Daily work reports</h2><button class="btn" data-a="newR">Submit report</button></div><div class="list">'+(rs.length?rs.map(function(r){return'<div class="card"><div class="row"><h3>'+esc(UN(r.by))+'</h3><span class="mu">'+r.date+' · '+r.hours+' h</span></div><p><b>Completed:</b> '+esc(r.done)+'</p><p><b>In progress:</b> '+esc(r.prog)+'</p><p><b>Problems:</b> '+esc(r.prob||'None')+'</p><p><b>Tomorrow:</b> '+esc(r.next)+'</p></div>'}).join(''):empty('No reports yet.'))+'</div>'}
+function vNot(){return'<div class="hd"><h2>Announcements</h2>'+(mgr()?'<button class="btn" data-a="newN">Post notice</button>':'')+'</div><div class="list">'+(W.notices.length?W.notices.map(function(n){return'<div class="card"><div class="row"><h3>'+esc(n.title)+(n.imp?' <span class="tg Urgent">Important</span>':'')+'</h3>'+(mgr()?'<button class="btn alt sm" data-a="delN" data-id="'+n.id+'">Delete</button>':'')+'</div><p>'+esc(n.body)+'</p><p class="mu">'+esc(UN(n.by))+' · '+new Date(n.at).toLocaleDateString()+'</p></div>'}).join(''):empty('No announcements.'))+'</div>'}
+function vRoad(){return'<div class="hd"><h2>Company roadmap</h2><button class="btn" data-a="newM">Add item</button></div>'+HZ.map(function(h){var it=W.roadmap.filter(function(r){return r.hz===h});return'<div class="card" style="margin-bottom:.8rem"><h3>'+h+'</h3><div class="list" style="margin-top:.5rem">'+(it.length?it.map(function(r){return'<div class="row"><label style="display:flex;gap:.5rem;align-items:center;font-weight:400"><input type="checkbox" style="width:auto" data-a="togM" data-id="'+r.id+'"'+(r.done?' checked':'')+'><span'+(r.done?' style="text-decoration:line-through"':'')+'>'+esc(r.title)+(r.date?' <span class="mu">('+r.date+')</span>':'')+'</span></label><button class="btn alt sm" data-a="delM" data-id="'+r.id+'">Delete</button></div>'}).join(''):empty('Nothing here yet.'))+'</div></div>'}).join('')}
+/* ---------- modal forms ---------- */
+function modal(h){$('md').innerHTML=h;$('ov').classList.add('on');var f=$('md').querySelector('input,select,textarea');if(f)f.focus()}
+function close(){$('ov').classList.remove('on')}
+function F(l,n,v,t,o,x){t=t||'text';var a=' name="'+n+'"'+(x||'');return'<label>'+l+(t==='area'?'<textarea'+a+'>'+esc(v||'')+'</textarea>':t==='sel'?'<select'+a+'>'+o+'</select>':'<input type="'+t+'"'+a+' value="'+esc(v||'')+'">')+'</label>'}
+function ulist(r){return users().filter(function(u){return!r||u.role===r}).map(function(u){return[u.id,u.name]})}
+function formP(p){p=p||{progress:0,team:[],status:'Planning',prio:'Medium',start:today()};var us=ulist();
+ modal('<h3>'+(p.id?'Edit':'New')+' project</h3><form data-f="P"><input type="hidden" name="id" value="'+(p.id||'')+'">'+F('Name','name',p.name)+F('Description','desc',p.desc,'area')+F('Category','cat',0,'sel',opts(CATS,p.cat))+F('Status','status',0,'sel',opts(PS,p.status))+F('Priority','prio',0,'sel',opts(PR,p.prio))+F('Start date','start',p.start,'date')+F('Deadline','due',p.due,'date')+F('Project leader','leader',0,'sel',opts(us,p.leader))+F('Team members (hold Ctrl/Cmd for several)','team',0,'sel',opts(us.map(function(u){return[u[0],u[1]]}),0).replace(/<option value="(\d+)"/g,function(m,id){return'<option value="'+id+'"'+(p.team.indexOf(+id)>-1?' selected':'')}),' multiple size="4"')+F('Progress (%)','progress',p.progress,'number',0,' min="0" max="100"')+'<p class="err" id="fe"></p><div class="row"><button class="btn">Save</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>')}
+function formT(){var ps=W.projects.map(function(p){return[p.id,p.name]});if(!ps.length){toast('Create a project first.');return}
+ modal('<h3>New task</h3><form data-f="T">'+F('Title','title')+F('Description','desc','','area')+F('Project','project',0,'sel',opts(ps))+F('Assign to','assignee',0,'sel',opts(ulist()))+F('Priority','prio',0,'sel',opts(PR,'Medium'))+F('Deadline','due','','date')+'<p class="err" id="fe"></p><div class="row"><button class="btn">Create</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>')}
+function openT(id){var t=W.tasks.filter(function(x){return x.id===id})[0];if(!t)return;
+ modal('<div class="row"><h3>'+esc(t.title)+'</h3><button class="btn alt sm" data-a="close">Close</button></div><p class="mu">'+esc(PN(t.project))+' · '+esc(UN(t.assignee))+' · '+SL[t.status]+' · '+t.prio+(t.due?' · due '+t.due:'')+'</p><p>'+esc(t.desc)+'</p><h3>Comments</h3><div class="list">'+(t.comments.length?t.comments.map(function(c){return'<div><b>'+esc(UN(c.by))+'</b> <span class="mu">'+new Date(c.at).toLocaleString()+'</span><br>'+esc(c.text)+'</div>'}).join(''):empty('No comments.'))+'</div><form data-f="C" style="margin:.6rem 0"><input type="hidden" name="id" value="'+id+'"><input name="text" placeholder="Add a comment" aria-label="Comment"><button class="btn sm">Post</button><p class="err" id="fe"></p></form><h3>History</h3><div class="list">'+t.history.map(function(h){return'<p class="mu">'+new Date(h.at).toLocaleString()+' – '+esc(h.t)+'</p>'}).join('')+'</div>'+(mgr()?'<p><button class="btn bad sm" data-a="delT" data-id="'+id+'">Delete task</button></p>':''))}
+var FORMS={newR:function(){modal('<h3>Daily work report</h3><form data-f="R">'+F("Today's completed work",'done','','area')+F('Work in progress','prog','','area')+F('Problems faced','prob','','area')+F("Tomorrow's plan",'next','','area')+F('Time spent (hours)','hours','','number',0,' min="0" max="24" step="0.5"')+'<p class="err" id="fe"></p><div class="row"><button class="btn">Submit</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>')},
+ newN:function(){modal('<h3>Post announcement</h3><form data-f="N">'+F('Title','title')+F('Message','body','','area')+'<label style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" name="imp" style="width:auto">Mark as important</label><p class="err" id="fe"></p><div class="row"><button class="btn">Post</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>')},
+ newM:function(){modal('<h3>Roadmap item</h3><form data-f="M">'+F('Title','title')+F('Type','hz',0,'sel',opts(HZ))+F('Target date','date','','date')+'<p class="err" id="fe"></p><div class="row"><button class="btn">Add</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>')}};
+/* ---------- Business growth module (Founder / Co-founder only) ---------- */
+var INR=function(n){return'₹'+(Math.round(n*100)/100).toLocaleString('en-IN')};
+var EC=['Development','Hosting and Servers','Software Subscriptions','Marketing','Employee Salaries','Equipment','Research and Development','Other Expenses'],PM=['UPI','Bank transfer','Card','Cash','Other'];
+var MSC=['Product Development','Revenue Targets','User Acquisition','Marketing','Technology','Team Expansion','Company Expansion'],MSS=['Upcoming','In Progress','Completed','Delayed','On Hold'];
+var UF=[['reg','Total registered users'],['dau','Daily active users (DAU)'],['mau','Monthly active users (MAU)'],['nw','New users'],['ret','Returning users'],['paying','Paying users'],['free','Free users'],['canc','Cancelled subscriptions'],['ren','Subscription renewals']];
+var GF=[['dRev','Daily revenue target (₹)','n'],['dUsers','Daily new user target','n'],['dDev','Daily development target','t'],['dTasks','Daily task completion target','n'],['mRev','Monthly revenue target (₹)','n'],['mUsers','Monthly user acquisition target','n'],['mProd','Monthly product development target','t'],['mMkt','Monthly marketing target','t'],['yRev','Annual revenue target (₹)','n'],['yUsers','Annual user target','n'],['yLaunch','Product launch targets','t'],['yTeam','Team expansion targets','t'],['yBiz','Business expansion targets','t'],['v3','3-year vision','t'],['v5','5-year vision','t'],['v10','10-year vision','t']];
+var XW={rev:'revenue entry',exp:'expense',usr:'user snapshot',ms:'milestone',fc:'forecast'},basis='FY';
+function pad(n){return String(n).padStart(2,'0')}
+function dAdd(d,n){var x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())}
+function ym(d){return d.slice(0,7)}
+function addM(m,n){var k=+m.slice(0,4)*12+(+m.slice(5,7)-1)+n;return Math.floor(k/12)+'-'+pad(k%12+1)}
+function ml(n){var a=[],c=ym(today());for(var i=n-1;i>=0;i--)a.push(addM(c,-i));return a}
+function yk(d){var y=+d.slice(0,4);return basis==='FY'&&+d.slice(5,7)<4?y-1:y}
+function ylab(o){var y=yk(today())-(o||0);return basis==='FY'?'FY '+y+'–'+String(y+1).slice(2):String(y)}
+function inY(r,o){return yk(r.date)===yk(today())-(o||0)}
+function R(){return W.rev.filter(function(r){return r.ok})}function E(){return W.exp.filter(function(r){return r.ok})}
+function sm(a,f){return a.reduce(function(s,r){return(!f||f(r))?s+r.amt:s},0)}
+function revM(m){return sm(R(),function(r){return ym(r.date)===m})}function expM(m){return sm(E(),function(r){return ym(r.date)===m})}
+function gr(c,p){return p>0?(Math.round((c-p)/p*1000)/10)+'%':'—'}
+function pc(v,t){return t>0?Math.min(999,Math.round(v/t*100)):null}
+function latestU(p){var a=W.usr.filter(function(u){return u.prod===p}).sort(function(a,b){return a.month<b.month?1:-1});return a[0]?Object.assign({prev:a[1]},a[0]):null}
+function canE(k){return(k==='rev'||k==='exp'||k==='fc')?isF():mgr()}function canA(k){return k==='fc'?isF():mgr()}
+function hd(t,b){return'<div class="hd"><h2>'+t+'</h2><span>'+(b||'')+'</span></div>'}
+function cards(a){return'<div class="stats">'+a.map(function(x){return'<div class="card stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join('')+'</div>'}
+function ab(k,l){return canA(k)?'<button class="btn" data-a="xadd" data-k="'+k+'">'+l+'</button>':''}
+function box(t,h){return'<div class="card"><h3>'+t+'</h3>'+h+'</div>'}
+function chart(L,V){if(!V.some(function(v){return v>0}))return empty('No data recorded for this period.');var n=V.length,mx=Math.max.apply(null,V),bw=400/n;
+ return'<svg viewBox="0 0 400 135" style="width:100%" role="img" aria-label="Bar chart">'+V.map(function(v,i){var h=v/mx*95;return'<rect x="'+(i*bw+1)+'" y="'+(105-h)+'" width="'+Math.max(1,bw-2)+'" height="'+h+'" fill="var(--br)" rx="2"><title>'+esc(L[i])+': '+v+'</title></rect>'+(n<=12?'<text x="'+(i*bw+bw/2)+'" y="120" font-size="8" text-anchor="middle" fill="var(--mu)">'+esc(String(L[i]).slice(0,8))+'</text>':'')}).join('')+(n>12?'<text x="0" y="130" font-size="8" fill="var(--mu)">'+esc(L[0])+'</text><text x="400" y="130" font-size="8" text-anchor="end" fill="var(--mu)">'+esc(L[n-1])+'</text>':'')+'</svg>'}
+function tgl(){return'<span><button class="btn alt sm" data-a="xbasis" data-k="FY" aria-pressed="'+(basis==='FY')+'">Indian FY (Apr–Mar)</button> <button class="btn alt sm" data-a="xbasis" data-k="CY" aria-pressed="'+(basis==='CY')+'">Calendar year</button></span>'}
+function ent(k){var a=W[k].slice().sort(function(a,b){return a.date<b.date?1:-1}).slice(0,40);
+ return a.length?'<div class="list">'+a.map(function(r){var d=' data-k="'+k+'" data-id="'+r.id+'"';return'<div class="card"><div class="row"><b>'+INR(r.amt)+'</b><span class="mu">'+r.date+'</span></div><p class="mu">'+esc(k==='rev'?r.prod+' · '+r.type+' · '+r.pay+(r.ref?' · Ref '+r.ref:''):r.cat+(r.prod?' · '+r.prod:''))+(r.note?' — '+esc(r.note):'')+'</p><p class="mu">Added by '+esc(UN(r.by))+(r.hist.length>1?' · edited '+(r.hist.length-1)+'×':'')+' '+(r.ok?'':'<span class="tg late">Pending Founder approval</span>')+'</p>'+(isF()?(r.ok?'':'<button class="btn sm" data-a="xapp"'+d+'>Approve</button> ')+'<button class="btn alt sm" data-a="xedit"'+d+'>Edit</button> <button class="btn bad sm" data-a="xdel"'+d+'>Delete</button>':'')+'</div>'}).join('')+'</div>':empty('No entries recorded yet.')}
+function pst(p){var t=today(),m=ym(t),u=latestU(p),rv=function(f){return sm(R(),function(r){return r.prod===p&&f(r)})},y=rv(function(r){return inY(r,0)}),ex=sm(E(),function(r){return r.prod===p&&inY(r,0)});
+ return{mr:rv(function(r){return ym(r.date)===m}),y:y,sub:rv(function(r){return inY(r,0)&&r.type==='Subscription'}),pay:u?u.paying:null,ex:ex,pf:y-ex}}
+var XV={
+xov:function(){var t=today(),m=ym(t),us=W.prods.map(latestU).filter(Boolean),su=function(k){return us.length?us.reduce(function(s,u){return s+u[k]},0):'—'},tr=sm(R()),te=sm(E()),mr=revM(m),mrr=sm(R(),function(r){return r.type==='Subscription'&&ym(r.date)===m}),pend=W.rev.concat(W.exp).filter(function(r){return!r.ok}).length;
+ return hd('Company overview')+cards([['Total revenue',INR(tr)],["Today's revenue",INR(sm(R(),function(r){return r.date===t}))],['Monthly revenue',INR(mr)],[ylab(0)+' revenue',INR(sm(R(),function(r){return inY(r,0)}))],['Total expenses',INR(te)],['Monthly expenses',INR(expM(m))],['Net profit',INR(tr-te)],['Total products',W.prods.length],['Active users (MAU)',su('mau')],['Registered users',su('reg')],['Paying users',su('paying')],['MRR',INR(mrr)],['ARR',INR(mrr*12)],['Growth (month on month)',gr(mr,revM(addM(m,-1)))]])+
+ '<p class="mu">All figures come from approved records you entered'+(pend?' ('+pend+' pending approval are excluded)':'')+'. MRR is this month’s subscription revenue; ARR is MRR × 12. User figures use the latest monthly snapshot per product.</p>'},
+xrev:function(){var t=today(),y=dAdd(t,-1),m=ym(t),pm=addM(m,-1),d=[],L=[];for(var i=29;i>=0;i--){var x=dAdd(t,-i);L.push(x);d.push(sm(R(),function(r){return r.date===x}))}
+ var cm=revM(m),pv=revM(pm),ex=expM(m),mt=+W.goals.mRev||0,cy=sm(R(),function(r){return inY(r,0)}),py=sm(R(),function(r){return inY(r,1)}),ey=sm(E(),function(r){return inY(r,0)}),yt=+W.goals.yRev||0,td=sm(R(),function(r){return r.date===t}),yd=sm(R(),function(r){return r.date===y}),ms=ml(12);
+ return hd('Revenue analytics',ab('rev','Add revenue'))+cards([["Today",INR(td)],['Yesterday',INR(yd)],['Daily growth',gr(td,yd)]])+'<div class="grid2">'+box('Daily revenue (30 days)',chart(L,d))+box('Product-wise revenue (all time)',W.prods.map(function(p){return'<div class="row"><span>'+esc(p)+'</span><b>'+INR(sm(R(),function(r){return r.prod===p}))+'</b></div>'}).join('')||'')+
+ box('Monthly ('+m+')',cards([['This month',INR(cm)],['Last month',INR(pv)],['Expenses',INR(ex)],['Net profit',INR(cm-ex)],['Target',mt?INR(mt):'Not set'],['Target achieved',mt?pc(cm,mt)+'%':'—'],['Month on month',gr(cm,pv)]]))+box('Monthly revenue (12 months)',chart(ms,ms.map(revM)))+'</div>'+
+ '<div class="hd" style="margin-top:1rem"><h3>Yearly</h3>'+tgl()+'</div>'+cards([[ylab(0)+' revenue',INR(cy)],[ylab(1)+' revenue',INR(py)],['Expenses',INR(ey)],['Net profit',INR(cy-ey)],['Target',yt?INR(yt):'Not set'],['Target achieved',yt?pc(cy,yt)+'%':'—'],['Yearly growth',gr(cy,py)]])+'<h3>Entries</h3>'+ent('rev')},
+xexp:function(){var m=ym(today()),te=sm(E());return hd('Expense management',ab('exp','Add expense'))+cards([['Total expenses',INR(te)],['This month',INR(expM(m))],[ylab(0),INR(sm(E(),function(r){return inY(r,0)}))]])+box('By category',EC.map(function(c){return'<div class="row"><span>'+c+'</span><b>'+INR(sm(E(),function(r){return r.cat===c}))+'</b></div>'}).join(''))+'<h3 style="margin-top:1rem">Entries</h3>'+ent('exp')},
+xpl:function(){var ms=ml(12),tr=sm(R()),te=sm(E());return hd('Profit & loss')+cards([['Total revenue',INR(tr)],['Total expenses',INR(te)],['Net profit',INR(tr-te)]])+'<p class="mu">Net profit = total revenue − total expenses (approved records only).</p><div style="overflow-x:auto"><table><tr><th>Month</th><th>Revenue</th><th>Expenses</th><th>Net profit</th></tr>'+ms.map(function(m){return'<tr><td>'+m+'</td><td>'+INR(revM(m))+'</td><td>'+INR(expM(m))+'</td><td>'+INR(revM(m)-expM(m))+'</td></tr>'}).join('')+'</table></div>'},
+xusr:function(){var rows=W.prods.map(function(p){var u=latestU(p);if(!u)return box(esc(p),empty('No user data recorded.'));return box(esc(p)+' <span class="mu">('+u.month+')</span>',UF.map(function(f){return'<div class="row"><span>'+f[1]+'</span><b>'+u[f[0]]+'</b></div>'}).join('')+'<div class="row"><span>Conversion rate</span><b>'+(u.reg?Math.round(u.paying/u.reg*1000)/10+'%':'—')+'</b></div><div class="row"><span>User growth</span><b>'+(u.prev?gr(u.reg,u.prev.reg):'—')+'</b></div>')}),L=W.prods,us=L.map(latestU);
+ return hd('User analytics',ab('usr','Add snapshot'))+'<p class="mu">No live connection to WorkHive, TypeHive or Digital Store exists yet, so these figures are the monthly snapshots entered here. Nothing is generated or estimated.</p><div class="grid2">'+box('Registered users by product',chart(L,us.map(function(u){return u?u.reg:0})))+box('Paying users by product',chart(L,us.map(function(u){return u?u.paying:0})))+rows.join('')+'</div><h3 style="margin-top:1rem">Snapshots</h3><div class="list">'+(W.usr.length?W.usr.slice().sort(function(a,b){return a.month<b.month?1:-1}).slice(0,24).map(function(u){var d=' data-k="usr" data-id="'+u.id+'"';return'<div class="row card"><span>'+esc(u.prod)+' · '+u.month+' · '+u.reg+' registered, '+u.paying+' paying</span><span><button class="btn alt sm" data-a="xedit"'+d+'>Edit</button> <button class="btn bad sm" data-a="xdel"'+d+'>Delete</button></span></div>'}).join(''):empty('No snapshots yet.'))+'</div>'},
+xprod:function(){return hd('Product performance',isF()?'<button class="btn" data-a="xprod">Add product</button>':'')+'<div class="grid2">'+W.prods.map(function(p){var s=pst(p);return box(esc(p),'<div class="row"><span>Revenue this month</span><b>'+INR(s.mr)+'</b></div><div class="row"><span>Revenue '+ylab(0)+'</span><b>'+INR(s.y)+'</b></div><div class="row"><span>Subscription income</span><b>'+INR(s.sub)+'</b></div><div class="row"><span>Paying customers</span><b>'+(s.pay==null?'No data':s.pay)+'</b></div><div class="row"><span>Expenses</span><b>'+INR(s.ex)+'</b></div><div class="row"><span>Profit</span><b>'+INR(s.pf)+'</b></div>')}).join('')+'</div><p class="mu">Company-wide expenses are not split across products. Tag an expense with a product to count it here.</p>'},
+xms:function(){var a=W.ms.slice().sort(function(a,b){return a.due<b.due?-1:1}),t=today();
+ return hd('Milestones',(canA('ms')?ab('ms','Add milestone')+(W.ms.length?'':' <button class="btn alt" data-a="xex">Add example milestones</button>'):''))+(a.length?'<h3>Timeline</h3><div class="tl">'+a.map(function(m){return'<div><b>'+esc(m.title)+'</b> <span class="tg">'+m.status+'</span><p class="mu">'+(m.done?'Completed '+m.done:'Target '+m.due)+'</p></div>'}).join('')+'</div><div class="grid2" style="margin-top:1rem">'+a.map(function(m){var d=' data-k="ms" data-id="'+m.id+'"';return'<div class="card"><div class="row"><h3>'+esc(m.title)+'</h3><span><span class="tg">'+m.status+'</span><span class="tg '+m.prio+'">'+m.prio+'</span>'+(m.status!=='Completed'&&m.due<t?'<span class="tg late">Past target date</span>':'')+'</span></div><p class="mu">'+esc(m.cat)+(m.prod?' · '+esc(m.prod):'')+' · '+esc(UN(m.who))+' · '+m.start+' → '+m.due+(m.tv?' · Target: '+esc(m.tv):'')+'</p><p>'+esc(m.desc)+'</p>'+bar(m.prog)+'<p class="mu">'+m.prog+'%'+(m.done?' · completed '+m.done:'')+'</p>'+(mgr()?'<button class="btn alt sm" data-a="xedit"'+d+'>Edit</button> <button class="btn bad sm" data-a="xdel"'+d+'>Delete</button>':'')+'</div>'}).join('')+'</div>':empty('No milestones yet. “Add example milestones” creates editable Upcoming examples; none are marked as achieved.'))},
+xgoal:function(){var g=W.goals,t=today(),m=ym(t),us=W.prods.map(latestU).filter(Boolean),act={dRev:sm(R(),function(r){return r.date===t}),mRev:revM(m),yRev:sm(R(),function(r){return inY(r,0)}),mUsers:W.usr.filter(function(u){return u.month===m}).reduce(function(s,u){return s+u.nw},0),yUsers:us.reduce(function(s,u){return s+u.reg},0)};
+ return hd('Company goals',isF()?'<button class="btn" data-a="xgoal">Edit goals</button>':'')+(Object.keys(g).length?'<div class="grid2">'+[['Daily goals','d'],['Monthly goals','m'],['Yearly goals','y'],['Long-term vision','v']].map(function(s){return box(s[0],GF.filter(function(f){return f[0][0]===s[1]}).map(function(f){var v=g[f[0]];if(v===undefined||v==='')return'<p class="mu">'+f[1]+': not set</p>';var p=act[f[0]]!==undefined?pc(act[f[0]],+v):null;return'<div><div class="row"><span>'+f[1]+'</span><b>'+esc(f[2]==='n'?Number(v).toLocaleString('en-IN'):v)+'</b></div>'+(p!=null?bar(Math.min(100,p))+'<p class="mu">Actual so far '+act[f[0]].toLocaleString('en-IN')+' ('+p+'%)</p>':'')+'</div>'}).join(''))}).join('')+'</div>':empty('No goals set yet.'+(isF()?' Use “Edit goals”.':' The Founder sets company goals.')))},
+xgrow:function(){var ms=ml(12),sn=ms.map(function(m){return W.usr.filter(function(u){return u.month===m}).reduce(function(s,u){return s+u.reg},0)}),cm=revM(ms[11]),g=W.goals,ach=[pc(sm(R(),function(r){return r.date===today()}),+g.dRev),pc(cm,+g.mRev),pc(sm(R(),function(r){return inY(r,0)}),+g.yRev)].filter(function(x){return x!=null});
+ return hd('Growth tracker')+cards([['Revenue growth (MoM)',gr(cm,revM(ms[10]))],['Yearly growth',gr(sm(R(),function(r){return inY(r,0)}),sm(R(),function(r){return inY(r,1)}))],['Products',W.prods.length],['Employees',users().filter(function(u){return u.role==='employee'}).length],['Goal achievement',ach.length?Math.round(ach.reduce(function(a,b){return a+b},0)/ach.length)+'%':'No targets set']])+'<div class="grid2">'+box('Monthly revenue',chart(ms,ms.map(revM)))+box('Registered users (all products, by month)',chart(ms,sn))+'</div><p class="mu">Goal achievement averages daily, monthly and yearly revenue vs their targets. Employee history is not tracked, so only the current count is shown.</p>'},
+xfc:function(){var a=W.fc.slice().sort(function(a,b){return a.month<b.month?-1:1});return hd('Financial forecast',ab('fc','Add forecast'))+'<p class="mu"><span class="tg">Actual</span> recorded transactions · <span class="tg">Target</span> goals you set · <span class="tg late">Forecast</span> estimates below. Forecasts are never counted as revenue.</p>'+(a.length?'<div class="list">'+a.map(function(f){var d=' data-k="fc" data-id="'+f.id+'"',p=function(k){return INR(f.rev*k-f.exp)};return'<div class="card fc"><div class="row"><h3>'+f.month+' <span class="tg late">Forecast</span></h3><span class="mu">Actual so far: '+INR(revM(f.month))+'</span></div><p class="mu">Expected revenue '+INR(f.rev)+' (subscription '+INR(f.sub)+') · expenses '+INR(f.exp)+' · new users '+f.nu+' · paying users '+f.pu+'</p><p>Estimated profit: conservative (revenue −20%) <b>'+p(.8)+'</b> · base <b>'+p(1)+'</b> · optimistic (+20%) <b>'+p(1.2)+'</b></p>'+(isF()?'<button class="btn alt sm" data-a="xedit"'+d+'>Edit</button> <button class="btn bad sm" data-a="xdel"'+d+'>Delete</button>':'')+'</div>'}).join('')+'</div>':empty('No forecasts entered. The Founder can add expected figures per month.'))},
+xrpt:function(){var l=[['daily','Daily revenue report'],['monthly','Monthly revenue report'],['yearly','Yearly revenue report'],['expense','Expense report'],['pl','Profit and loss report'],['users','User growth report'],['product','Product performance report'],['ms','Milestone achievement report']];
+ return hd('Reports',tgl())+'<div class="grid2">'+l.map(function(r){return'<div class="card row"><span>'+r[1]+'</span><button class="btn sm" data-a="xcsv" data-k="'+r[0]+'">Download CSV</button></div>'}).join('')+'</div><p class="mu">CSV files open in Excel and Google Sheets. For PDF, <button class="btn alt sm" data-a="xprint">Print this page</button> and choose “Save as PDF”. Yearly reports follow the selected year basis.</p>'}};
+Object.keys(XV).forEach(function(k){var f=XV[k];XV[k]=function(){return mgr()?f():'<p class="err">Restricted: financial data is limited to the Founder and Co-founder.</p>'}});
+function csv(k){var ms=ml(12),r;
+ if(k==='daily')r=[['Date','Product','Type','Amount','Payment','Reference','Status','Added by']].concat(W.rev.map(function(x){return[x.date,x.prod,x.type,x.amt,x.pay,x.ref,x.ok?'Approved':'Pending',UN(x.by)]}));
+ else if(k==='monthly'||k==='pl'){r=[['Month','Revenue','Expenses','Net profit']].concat(ms.map(function(m){return[m,revM(m),expM(m),revM(m)-expM(m)]}));if(k==='pl')r.push(['Total',sm(R()),sm(E()),sm(R())-sm(E())])}
+ else if(k==='yearly'){r=[['Year ('+basis+')','Revenue','Expenses','Net profit']];[2,1,0].forEach(function(o){var a=sm(R(),function(x){return inY(x,o)}),b=sm(E(),function(x){return inY(x,o)});r.push([ylab(o),a,b,a-b])})}
+ else if(k==='expense')r=[['Date','Category','Product','Amount','Notes','Status','Added by']].concat(W.exp.map(function(x){return[x.date,x.cat,x.prod||'Company-wide',x.amt,x.note,x.ok?'Approved':'Pending',UN(x.by)]}));
+ else if(k==='users')r=[['Product','Month'].concat(UF.map(function(f){return f[1]}))].concat(W.usr.map(function(u){return[u.prod,u.month].concat(UF.map(function(f){return u[f[0]]}))}));
+ else if(k==='product')r=[['Product','Month revenue','Year revenue','Subscription income','Paying users','Year expenses','Year profit']].concat(W.prods.map(function(p){var s=pst(p);return[p,s.mr,s.y,s.sub,s.pay==null?'':s.pay,s.ex,s.pf]}));
+ else r=[['Title','Category','Status','Priority','Responsible','Start','Target date','Target value','Progress %','Completed on']].concat(W.ms.map(function(m){return[m.title,m.cat,m.status,m.prio,UN(m.who),m.start,m.due,m.tv,m.prog,m.done]}));
+ var t=r.map(function(row){return row.map(function(c){c=String(c==null?'':c);if(/^[=+@]/.test(c)||(/^-/.test(c)&&isNaN(c)))c="'"+c;return'"'+c.replace(/"/g,'""')+'"'}).join(',')}).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='aponido-'+k+'-'+today()+'.csv';document.body.appendChild(a);a.click();a.remove();toast('Report downloaded.')}
+function PO(b){return(b?[['','Company-wide']]:[]).concat(W.prods.map(function(p){return[p,p]}))}
+function xform(k,r){if(!(r?canE(k):canA(k)))return toast('You do not have permission for this.');r=r||{};var h='';
+ if(k==='rev')h=F('Date','date',r.date||today(),'date')+F('Product / source','prod',0,'sel',opts(PO(),r.prod))+F('Type','type',0,'sel',opts(['Subscription','One-time'],r.type))+F('Amount (₹)','amt',r.amt,'number',0,' step="0.01" min="0.01"')+F('Payment method','pay',0,'sel',opts(PM,r.pay))+F('Transaction reference','ref',r.ref)+F('Notes','note',r.note,'area');
+ else if(k==='exp')h=F('Date','date',r.date||today(),'date')+F('Category','cat',0,'sel',opts(EC,r.cat))+F('Product (optional)','prod',0,'sel',opts(PO(1),r.prod))+F('Amount (₹)','amt',r.amt,'number',0,' step="0.01" min="0.01"')+F('Notes','note',r.note,'area');
+ else if(k==='usr'){h=F('Product','prod',0,'sel',opts(PO(),r.prod))+F('Month','month',r.month||ym(today()),'month');UF.forEach(function(f){h+=F(f[1],f[0],r[f[0]],'number',0,' min="0" step="1"')})}
+ else if(k==='ms')h=F('Title','title',r.title)+F('Description','desc',r.desc,'area')+F('Category','cat',0,'sel',opts(MSC,r.cat))+F('Start date','start',r.start||today(),'date')+F('Target completion date','due',r.due,'date')+F('Responsible person','who',0,'sel',opts(ulist(),r.who))+F('Product (optional)','prod',0,'sel',opts(PO(1),r.prod))+F('Priority','prio',0,'sel',opts(PR,r.prio||'Medium'))+F('Target value (e.g. ₹10,000 or 100 users)','tv',r.tv)+F('Progress (%)','prog',r.prog||0,'number',0,' min="0" max="100"')+F('Status','status',0,'sel',opts(MSS,r.status))+F('Completion date','done',r.done,'date');
+ else h=F('Month','month',r.month||addM(ym(today()),1),'month')+F('Expected revenue (₹)','rev',r.rev,'number',0,' min="0"')+F('Expected subscription revenue (₹)','sub',r.sub,'number',0,' min="0"')+F('Expected expenses (₹)','exp',r.exp,'number',0,' min="0"')+F('Expected new users','nu',r.nu,'number',0,' min="0"')+F('Expected paying users','pu',r.pu,'number',0,' min="0"');
+ modal('<h3>'+(r.id?'Edit ':'Add ')+XW[k]+'</h3><form data-f="x'+k+'"><input type="hidden" name="id" value="'+(r.id||'')+'">'+h+'<p class="err" id="fe"></p><div class="row"><button class="btn">Save</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>')}
+function put(k,o,id){var old=id?W[k].filter(function(x){return x.id===id})[0]:null,iso=new Date().toISOString();
+ if(old){if(!canE(k))return'Only the Founder can edit this record.';Object.assign(old,o);old.hist.push({t:'Edited by '+me.name,at:iso});lg('Edited '+XW[k])}
+ else{if(!canA(k))return'Not permitted.';o.id=W.n++;o.by=me.id;o.at=iso;o.ok=(k==='rev'||k==='exp')?isF():true;o.hist=[{t:'Created by '+me.name,at:iso}];W[k].push(o);lg('Added '+XW[k]+(o.amt?' '+INR(o.amt):''))}return null}
+function nn(v){return v!==''&&+v>=0&&isFinite(+v)}
+var FX={
+xrev:function(b){var o={date:b.date,prod:b.prod,type:b.type,amt:+b.amt,pay:b.pay,ref:b.ref,note:b.note},id=+b.id;if(!o.date||o.date>today())return'Enter a valid date that is not in the future.';if(!(o.amt>0))return'Amount must be greater than zero.';
+ if(W.rev.some(function(x){return x.id!==id&&x.prod===o.prod&&((o.ref&&x.ref===o.ref)||(x.date===o.date&&x.amt===o.amt&&x.ref===o.ref))}))return'This looks like a duplicate transaction (same reference, or same date, product and amount).';return put('rev',o,id)},
+xexp:function(b){var o={date:b.date,cat:b.cat,prod:b.prod,amt:+b.amt,note:b.note};if(!o.date||o.date>today())return'Enter a valid date that is not in the future.';if(!(o.amt>0))return'Amount must be greater than zero.';
+ var id=+b.id;if(W.exp.some(function(x){return x.id!==id&&x.date===o.date&&x.cat===o.cat&&x.amt===o.amt&&x.note===o.note}))return'This looks like a duplicate expense.';return put('exp',o,id)},
+xusr:function(b){var o={prod:b.prod,month:b.month},id=+b.id;if(!o.month)return'Choose a month.';for(var i=0;i<UF.length;i++){var k=UF[i][0];if(!nn(b[k])||b[k].indexOf('.')>-1)return'Enter whole numbers (0 or more) for every field.';o[k]=+b[k]}
+ if(o.paying>o.reg||o.mau>o.reg)return'Paying and active users cannot exceed registered users.';if(W.usr.some(function(x){return x.id!==id&&x.prod===o.prod&&x.month===o.month}))return'A snapshot for this product and month already exists. Edit it instead.';return put('usr',o,id)},
+xms:function(b){var o={title:b.title,prod:b.prod,desc:b.desc,cat:b.cat,start:b.start,due:b.due,who:+b.who,prio:b.prio,tv:b.tv,prog:+b.prog,status:b.status,done:b.done};if(!o.title||!o.start||!o.due)return'Title, start date and target date are required.';if(o.due<o.start)return'Target date must be after the start date.';if(!(o.prog>=0&&o.prog<=100))return'Progress must be 0–100.';
+ if(o.status==='Completed'&&!o.done)o.done=today();if(o.status!=='Completed')o.done='';return put('ms',o,+b.id)},
+xfc:function(b){var o={month:b.month};if(!o.month)return'Choose a month.';var ks=['rev','sub','exp','nu','pu'];for(var i=0;i<5;i++){if(!nn(b[ks[i]]))return'Enter 0 or more for every field.';o[ks[i]]=+b[ks[i]]}return put('fc',o,+b.id)},
+xg:function(b){if(!isF())return'Only the Founder can set goals.';for(var i=0;i<GF.length;i++){var f=GF[i];if(f[2]==='n'&&(b[f[0]]||'')!==''&&!nn(b[f[0]]))return f[1]+' must be a number.'}GF.forEach(function(f){W.goals[f[0]]=b[f[0]]||''});lg('Updated company goals');return null},
+xp:function(b){if(!isF())return'Only the Founder can add products.';if(!b.name)return'Enter a product name.';if(W.prods.some(function(p){return p.toLowerCase()===b.name.toLowerCase()}))return'This product already exists.';W.prods.push(b.name);lg('Added product '+b.name);return null}};
+var XA={xadd:function(d){xform(d.k)},xedit:function(d,id){xform(d.k,W[d.k].filter(function(x){return x.id===id})[0])},
+ xdel:function(d,id){if(!canE(d.k)||!confirm('Delete this record? The deletion is written to the activity log.'))return;var r=W[d.k].filter(function(x){return x.id===id})[0];W[d.k]=W[d.k].filter(function(x){return x.id!==id});lg('Deleted '+XW[d.k]+(r&&r.amt?' '+INR(r.amt):''));sw();render()},
+ xapp:function(d,id){if(!isF())return;var r=W[d.k].filter(function(x){return x.id===id})[0];r.ok=true;r.hist.push({t:'Approved by '+me.name,at:new Date().toISOString()});lg('Approved '+XW[d.k]);sw();render()},
+ xbasis:function(d){basis=d.k;render()},xcsv:function(d){if(mgr())csv(d.k)},xprint:function(){window.print()},
+ xprod:function(){if(isF())modal('<h3>Add product</h3><form data-f="xp">'+F('Product name','name')+'<p class="err" id="fe"></p><div class="row"><button class="btn">Add</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>')},
+ xgoal:function(){if(!isF())return;modal('<h3>Company goals</h3><form data-f="xg">'+GF.map(function(f){return F(f[1],f[0],W.goals[f[0]],f[2]==='n'?'number':'area',0,f[2]==='n'?' min="0"':'')}).join('')+'<p class="err" id="fe"></p><div class="row"><button class="btn">Save</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>')},
+ xex:function(){if(!mgr())return;['Company foundation|Company Expansion','First product launch|Product Development','First 100 users|User Acquisition','First 100 paying users|User Acquisition','First ₹10,000 monthly revenue|Revenue Targets','First ₹1 lakh monthly revenue|Revenue Targets','First ₹10 lakh monthly revenue|Revenue Targets','New product launch|Product Development','Team expansion|Team Expansion'].forEach(function(s,i){var p=s.split('|');put('ms',{title:p[0],desc:'Example milestone – edit or delete.',cat:p[1],start:today(),due:dAdd(today(),90*(i+1)),who:me.id,prio:'Medium',tv:'',prog:0,status:'Upcoming',done:''},0)});sw();render()}};
+/* ---------- Product portfolio module ---------- */
+var LT=['Official Website','Live Demo','Login','Admin Panel','GitHub','Documentation','Support','Social Media','Other'],PRIV=['GitHub','Admin Panel'];
+var PST=['Idea','Planning','Under Development','Testing','Beta','Live','Maintenance','Discontinued'],pf={q:'',c:'',s:'',a:false},curP=0;
+function okU(u){try{var x=new URL(u);return(x.protocol==='https:'||x.protocol==='http:')&&x.hostname.indexOf('.')>0}catch(e){return false}}
+function safeImg(u){return/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(u||'')?u:''}
+function PD(id){return W.products.filter(function(p){return p.id===id})[0]}
+function canPriv(p){return mgr()||p.team.indexOf(me.id)>-1}
+function syncP(){W.prods=W.products.map(function(p){return p.name})}
+function phist(p,t){p.hist.push({t:t,at:new Date().toISOString(),by:me.name})}
+function logo(p){var i=safeImg(p.logo);return i?'<img class="plogo" alt="" src="'+i+'">':'<span class="ph">'+esc((p.name||'?')[0].toUpperCase())+'</span>'}
+function vPortfolio(){var q=pf.q.toLowerCase(),a=W.products.filter(function(p){return(mgr()||!p.arch)&&(pf.a||!p.arch)&&(!q||(p.name+' '+p.desc).toLowerCase().indexOf(q)>-1)&&(!pf.c||p.cat===pf.c)&&(!pf.s||p.status===pf.s)});
+ return hd('Product portfolio',mgr()?'<button class="btn" data-a="pnew">Add product</button>':'')+'<div class="fl"><input id="pq" placeholder="Search products" aria-label="Search products" value="'+esc(pf.q)+'"><select id="pc" aria-label="Category"><option value="">All categories</option>'+opts(CATS,pf.c)+'</select><select id="ps" aria-label="Status"><option value="">All statuses</option>'+opts(PST,pf.s)+'</select>'+(mgr()?'<label style="display:flex;gap:.4rem;align-items:center;font-weight:400;flex:0 0 auto"><input type="checkbox" id="pa" style="width:auto"'+(pf.a?' checked':'')+'>Show archived</label>':'')+'</div><div class="grid2">'+
+ (a.length?a.map(function(p){var d=' data-id="'+p.id+'"';return'<div class="card"><div class="row" style="align-items:center"><span style="display:flex;gap:.6rem;align-items:center">'+logo(p)+'<span><h3>'+esc(p.name)+'</h3><span class="mu">'+esc(p.cat||'Category not set')+(p.ver?' · v'+esc(p.ver):'')+'</span></span></span><span><span class="tg">'+(p.status||'Status not set')+'</span>'+(p.arch?'<span class="tg late">Archived</span>':'')+'</span></div><p>'+esc((p.desc||'No description yet.').slice(0,140))+'</p>'+bar(p.prog)+'<p class="mu">Selling price: '+(p.sell?INR(+p.sell):'not set')+' · Development '+p.prog+'% · Manager: '+(p.mgr?esc(UN(p.mgr)):'Not set')+'</p><button class="btn sm" data-a="popen"'+d+'>Open</button>'+(mgr()?' <button class="btn alt sm" data-a="pedit"'+d+'>Edit</button> <button class="btn alt sm" data-a="parch"'+d+'>'+(p.arch?'Restore':'Archive')+'</button> <button class="btn bad sm" data-a="pdel"'+d+'>Delete</button>':'')+'</div>'}).join(''):empty(W.products.length?'No products match these filters.':'No products yet.'))+'</div>'}
+function pfin(p){var t=today(),m=ym(t),n=p.name,rv=function(f){return sm(R(),function(r){return r.prod===n&&f(r)})},u=latestU(n),nd='No data';
+ return cards([['Total revenue',INR(rv(function(){return true}))],['Daily revenue (today)',INR(rv(function(r){return r.date===t}))],['Monthly revenue',INR(rv(function(r){return ym(r.date)===m}))],[ylab(0)+' revenue',INR(rv(function(r){return inY(r,0)}))],['Total expenses',INR(sm(E(),function(r){return r.prod===n}))],['Net profit',INR(rv(function(){return true})-sm(E(),function(r){return r.prod===n}))],['Free users',u?u.free:nd],['Registered users',u?u.reg:nd],['Active users (MAU)',u?u.mau:nd],['Paying users',u?u.paying:nd],['Selling price',p.sell?INR(+p.sell):'Not set'],['Subscription price',p.price?INR(+p.price):'Not set'],['MRR',INR(rv(function(r){return r.type==='Subscription'&&ym(r.date)===m}))]])+'<p class="mu">Revenue and expenses are your approved records tagged to this product. User figures are the latest snapshot entered under User Analytics; there is no live connection to the product yet.</p>'}
+function vPDetail(){var p=PD(curP);if(!p){view='prods';return vPortfolio()}var ms=ml(12),priv=canPriv(p),us=W.usr.filter(function(u){return u.prod===p.name}).sort(function(a,b){return a.month<b.month?-1:1}),lk=p.links.filter(function(l){return priv||PRIV.indexOf(l.type)<0}),dl=function(l){var d=' data-id="'+p.id+'" data-l="'+l.id+'"';return'<div class="card"><div class="row"><span><a href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer"><b>'+esc(l.title)+'</b></a> <span class="tg">'+esc(l.type)+'</span>'+(PRIV.indexOf(l.type)>-1?'<span class="tg late">Private</span>':'')+'</span>'+(mgr()?'<span><button class="btn alt sm" data-a="pelink"'+d+'>Edit</button> <button class="btn bad sm" data-a="pdl"'+d+'>Delete</button></span>':'')+'</div><p class="mu">'+esc(l.desc)+'</p></div>'},im=safeImg(p.image);
+ return'<div class="hd"><span style="display:flex;gap:.7rem;align-items:center"><button class="btn alt sm" data-a="pback">← Portfolio</button>'+logo(p)+'<h2>'+esc(p.name)+'</h2></span>'+(mgr()?'<span><button class="btn alt" data-a="pedit" data-id="'+p.id+'">Edit</button></span>':'')+'</div>'+(im?'<img class="pimg" alt="" src="'+im+'">':'')+
+ '<div class="grid2" style="margin-top:1rem">'+box('Overview','<p><span class="tg">'+(p.status||'Status not set')+'</span>'+(p.arch?'<span class="tg late">Archived</span>':'')+'</p><p class="mu">'+esc(p.cat||'Category not set')+' · Version '+esc(p.ver||'not set')+' · Launch '+(p.launch||'not set')+'</p><p><b>Selling price: '+(p.sell?INR(+p.sell):'Not set')+'</b></p>'+bar(p.prog)+'<p class="mu">Development progress '+p.prog+'% · Manager: '+(p.mgr?esc(UN(p.mgr)):'Not set')+'</p>')+
+ box('Description',p.desc?'<p>'+esc(p.desc)+'</p>':empty('No description yet.'))+box('Features',p.features.length?'<ul>'+p.features.map(function(f){return'<li>'+esc(f)+'</li>'}).join('')+'</ul>':empty('No features listed yet.'))+
+ box('Assigned team',p.team.length?p.team.map(function(i){return'<div>'+esc(UN(i))+'</div>'}).join(''):empty('No team assigned.'))+'</div>'+
+ '<div class="hd" style="margin-top:1rem"><h3>Links</h3>'+(mgr()?'<button class="btn sm" data-a="plink" data-id="'+p.id+'">Add link</button>':'')+'</div><div class="grid2">'+(lk.length?lk.map(dl).join(''):empty('No links added yet.'))+'</div>'+(priv?'':'<p class="mu">Private development links are visible only to managers and the assigned team.</p>')+
+ '<div class="grid2" style="margin-top:1rem">'+box('Product documents',lk.filter(function(l){return l.type==='Documentation'}).map(function(l){return'<div><a href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">'+esc(l.title)+'</a></div>'}).join('')||empty('Add a Documentation link to list it here.'))+
+ box('Technical information',priv?(p.tech?'<p style="white-space:pre-wrap">'+esc(p.tech)+'</p>':empty('Nothing recorded yet.')):empty('Restricted to managers and the assigned team.'))+
+ box('Product milestones',W.ms.filter(function(m){return m.prod===p.name}).map(function(m){return'<div class="row"><span>'+esc(m.title)+'</span><span class="mu">'+m.status+' · '+m.prog+'%</span></div>'}).join('')||empty('No milestones linked. Choose this product when adding a milestone.'))+
+ box('Latest updates',p.hist.slice(-3).reverse().map(function(h){return'<p class="mu">'+h.at.slice(0,10)+' – '+esc(h.t)+'</p>'}).join('')+(mgr()?'<button class="btn sm" data-a="pup" data-id="'+p.id+'">Add update</button>':''))+'</div>'+
+ (mgr()?'<h3 style="margin-top:1rem">Financials</h3>'+pfin(p)+'<div class="grid2">'+box('Monthly revenue',chart(ms,ms.map(function(m){return sm(R(),function(r){return r.prod===p.name&&ym(r.date)===m})})))+box('Registered users by month',chart(us.map(function(u){return u.month}),us.map(function(u){return u.reg})))+'</div>':'')+
+ box('Development history',p.hist.slice().reverse().map(function(h){return'<p class="mu">'+new Date(h.at).toLocaleDateString()+' – '+esc(h.t)+' ('+esc(h.by)+')</p>'}).join(''))}
+XV.prods=vPortfolio;XV.pd=vPDetail;
+function imgField(k,l,v){return'<label>'+l+'<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-img="'+k+'"></label><input type="hidden" name="'+k+'" value="'+esc(safeImg(v))+'"><img id="pv_'+k+'" alt="" class="plogo" style="'+(safeImg(v)?'':'display:none')+'" src="'+esc(safeImg(v))+'">'}
+function pform(p){if(!mgr())return;p=p||{team:[],features:[],prog:0};var us=ulist();
+ modal('<h3>'+(p.id?'Edit':'Add')+' product</h3><form data-f="xpr"><input type="hidden" name="id" value="'+(p.id||'')+'">'+F('Product name','name',p.name)+imgField('logo','Logo',p.logo)+imgField('image','Product image',p.image)+F('Description','desc',p.desc,'area')+F('Category','cat',0,'sel','<option value="">Not set</option>'+opts(CATS,p.cat))+F('Features (one per line)','features',(p.features||[]).join('\n'),'area')+F('Launch date','launch',p.launch,'date')+F('Version','ver',p.ver)+F('Status','status',0,'sel','<option value="">Not set</option>'+opts(PST,p.status))+F('Development progress (%)','prog',p.prog,'number',0,' min="0" max="100"')+F('Selling price (₹, optional)','sell',p.sell,'number',0,' min="0" step="0.01"')+F('Subscription price (₹, optional)','price',p.price,'number',0,' min="0" step="0.01"')+F('Product manager','mgr',0,'sel','<option value="">Not set</option>'+opts(us,p.mgr))+F('Assigned development team (Ctrl/Cmd for several)','team',0,'sel',opts(us,0).replace(/<option value="(\d+)"/g,function(m,i){return'<option value="'+i+'"'+(p.team.indexOf(+i)>-1?' selected':'')}),' multiple size="4"')+F('Technical information (private)','tech',p.tech,'area')+'<p class="err" id="fe"></p><div class="row"><button class="btn">Save</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>')}
+function lform(p,l){if(!mgr())return;l=l||{};modal('<h3>'+(l.id?'Edit':'Add')+' link</h3><form data-f="xln"><input type="hidden" name="pid" value="'+p.id+'"><input type="hidden" name="lid" value="'+(l.id||'')+'">'+F('Link title','title',l.title)+F('URL (https://…)','url',l.url,'url')+F('Link type','type',0,'sel',opts(LT,l.type))+F('Description','desc',l.desc,'area')+'<p class="err" id="fe"></p><div class="row"><button class="btn">Save</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>')}
+FX.xpr=function(b){var id=+b.id,old=id?PD(id):null;if(!b.name||b.name.length>60)return'Enter a product name (up to 60 characters).';if(W.products.some(function(x){return x.id!==id&&x.name.toLowerCase()===b.name.toLowerCase()}))return'A product with this name already exists.';
+ var pg=b.prog===''?0:+b.prog;if(!(pg>=0&&pg<=100))return'Progress must be 0–100.';if((b.price!==''&&!(+b.price>=0))||(b.sell!==''&&!(+b.sell>=0)))return'Prices must be 0 or more.';
+ var o={name:b.name,desc:b.desc,cat:b.cat,features:b.features.split('\n').map(function(x){return x.trim()}).filter(Boolean).slice(0,60),launch:b.launch,ver:b.ver,status:b.status,prog:pg,price:b.price,sell:b.sell||'',mgr:+b.mgr||0,team:b.teamIds,tech:b.tech,logo:safeImg(b.logo),image:safeImg(b.image)};
+ if(old){if(old.name!==o.name){['rev','exp','usr','ms'].forEach(function(k){W[k].forEach(function(r){if(r.prod===old.name)r.prod=o.name})});phist(old,'Renamed from '+old.name)}
+  if(old.status!==o.status)phist(old,'Status: '+(o.status||'not set'));if(old.ver!==o.ver)phist(old,'Version: '+(o.ver||'not set'));if(old.prog!==o.prog)phist(old,'Progress: '+o.prog+'%');if((old.sell||'')!==o.sell)phist(old,'Selling price: '+(o.sell?INR(+o.sell):'not set'));Object.assign(old,o);lg('Updated product '+o.name)}
+ else{o.id=W.n++;o.links=[];o.arch=false;o.by=me.id;o.at=new Date().toISOString();o.hist=[];W.products.push(o);phist(o,'Added to portfolio');lg('Added product '+o.name)}syncP();return null};
+FX.xln=function(b){var p=PD(+b.pid);if(!p)return'Product not found.';if(!b.title)return'Enter a link title.';if(!okU(b.url))return'Enter a valid http(s) URL, e.g. https://example.com.';if(LT.indexOf(b.type)<0)return'Choose a link type.';
+ var l=b.lid?p.links.filter(function(x){return x.id===+b.lid})[0]:null,o={title:b.title,url:b.url,type:b.type,desc:b.desc};if(l)Object.assign(l,o);else{o.id=W.n++;p.links.push(o)}phist(p,(l?'Edited':'Added')+' link: '+b.title);return null};
+FX.xup=function(b){var p=PD(+b.pid);if(!p||!b.text)return'Write the update.';phist(p,b.text);return null};
+XA.xprod=function(){if(mgr()){view='prods';render();pform()}};
+XA.pnew=function(){pform()};XA.pedit=function(d,id){pform(PD(id))};XA.popen=function(d,id){curP=id;view='pd';render();scrollTo(0,0)};XA.pback=function(){view='prods';render()};
+XA.parch=function(d,id){if(!mgr())return;var p=PD(id);p.arch=!p.arch;phist(p,p.arch?'Archived':'Restored');sw();render()};
+XA.pdel=function(d,id){if(!mgr())return;var p=PD(id);if(p&&confirm('Delete “'+p.name+'”? Revenue, expense and user records already entered for it are kept. Use Archive to hide it instead.')){W.products=W.products.filter(function(x){return x.id!==id});syncP();lg('Deleted product '+p.name);sw();if(view==='pd')view='prods';render()}};
+XA.plink=function(d,id){lform(PD(id))};XA.pelink=function(d,id){var p=PD(id);lform(p,p.links.filter(function(l){return l.id===+d.l})[0])};
+XA.pdl=function(d,id){if(!mgr()||!confirm('Delete this link?'))return;var p=PD(id);p.links=p.links.filter(function(l){return l.id!==+d.l});phist(p,'Removed a link');sw();render()};
+XA.pup=function(d,id){if(mgr())modal('<h3>Add update</h3><form data-f="xup"><input type="hidden" name="pid" value="'+id+'">'+F('What changed?','text','','area')+'<p class="err" id="fe"></p><div class="row"><button class="btn">Save</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>')};
+function imgIn(el){var f=el.files[0],k=el.dataset.img;if(!f)return;var m=$('md').querySelector('#fe');if(!/^image\/(png|jpeg|webp|gif)$/.test(f.type)||f.size>5e6){if(m)m.textContent='Choose a PNG, JPG, WEBP or GIF under 5 MB.';el.value='';return}
+ var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var mx=k==='logo'?160:640,s=Math.min(1,mx/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);var u=c.toDataURL(k==='logo'?'image/png':'image/jpeg',.8);$('md').querySelector('[name='+k+']').value=u;var pv=$('pv_'+k);pv.src=u;pv.style.display=''};i.onerror=function(){if(m)m.textContent='That image could not be read.'};i.src=r.result};r.readAsDataURL(f)}
+document.addEventListener('input',function(e){var el=e.target;if(el.id==='pq'){pf.q=el.value;var p=el.selectionStart;render();var n=$('pq');n.focus();n.setSelectionRange(p,p)}});
+document.addEventListener('change',function(e){var el=e.target;if(el.id==='pc'){pf.c=el.value;render()}else if(el.id==='ps'){pf.s=el.value;render()}else if(el.id==='pa'){pf.a=el.checked;render()}else if(el.dataset&&el.dataset.img)imgIn(el)});
+/* ---------- form submit ---------- */
+document.addEventListener('submit',function(ev){var f=ev.target,k=f.getAttribute('data-f');if(!k)return;ev.preventDefault();var b={};new FormData(f).forEach(function(v,n){b[n]=String(v).trim()});b.teamIds=new FormData(f).getAll('team').map(Number);
+ var e=$('fe'),now=new Date().toISOString(),id=+b.id;function no(m){e.textContent=m;return 1}
+if(FX[k]){if(!mgr())return;var er=FX[k](b,f);if(er){no(er);return}sw();close();render();toast('Saved.');return}
+ if(k==='P'){if(!mgr())return;if(!b.name||!b.desc||!b.start||!b.due)return no('Name, description and both dates are required.');if(b.due<b.start)return no('Deadline must be after the start date.');
+  var pg=Math.max(0,Math.min(100,+b.progress||0)),old=id?W.projects.filter(function(p){return p.id===id})[0]:null;
+  if(b.status==='Completed'&&!isF()&&(!old||old.status!=='Completed'))return no('Only the Founder can approve a project as Completed.');
+  var o={name:b.name,desc:b.desc,cat:b.cat,status:b.status,prio:b.prio,start:b.start,due:b.due,leader:+b.leader,team:b.teamIds,progress:pg};
+  if(old){Object.assign(old,o);lg('Updated project '+o.name)}else{o.id=W.n++;W.projects.push(o);lg('Created project '+o.name)}}
+ else if(k==='T'){if(!mgr())return;if(!b.title)return no('Title is required.');if(b.due&&b.due<today())return no('Deadline cannot be in the past.');
+  W.tasks.push({id:W.n++,title:b.title,desc:b.desc,project:+b.project,assignee:+b.assignee,prio:b.prio,due:b.due,status:'todo',comments:[],history:[{t:'Created by '+me.name,at:now}]});lg('Created task '+b.title)}
+ else if(k==='C'){var t=W.tasks.filter(function(x){return x.id===id})[0];if(!t||!b.text)return no('Write a comment first.');if(!mgr()&&t.assignee!==me.id)return;t.comments.push({by:me.id,text:b.text,at:now});sw();openT(id);return}
+ else if(k==='R'){if(!b.done||!b.prog||!b.next||b.hours===''||isNaN(+b.hours))return no('Completed work, progress, tomorrow’s plan and hours are required.');W.reports.unshift({by:me.id,date:today(),done:b.done,prog:b.prog,prob:b.prob,next:b.next,hours:+b.hours});lg('Submitted daily report')}
+ else if(k==='N'){if(!mgr())return;if(!b.title||!b.body)return no('Title and message are required.');W.notices.unshift({id:W.n++,title:b.title,body:b.body,imp:!!b.imp,by:me.id,at:now});lg('Posted announcement '+b.title)}
+ else if(k==='M'){if(!mgr())return;if(!b.title)return no('Title is required.');W.roadmap.push({id:W.n++,title:b.title,hz:b.hz,date:b.date,done:false})}
+ sw();close();render();toast('Saved.')});
+/* ---------- clicks ---------- */
+document.addEventListener('click',function(ev){var el=ev.target.closest('[data-a]');if(!el||el.type==='checkbox')return;var a=el.dataset.a,id=+el.dataset.id;
+ function by(arr){return arr.filter(function(x){return x.id===id})[0]}
+ if(XA[a]){XA[a](el.dataset,id);return}if(a==='nav'){view=el.dataset.id;render()}else if(a==='close')close();
+ else if(a==='theme'){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches),n=d?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('aponido-theme',n)}catch(e){}}
+ else if(a==='logout'){D.s=null;sv(D);boot()}
+ else if(a==='newP'&&mgr())formP();else if(a==='editP'&&mgr())formP(by(W.projects));
+ else if(a==='delP'&&isF()){if(confirm('Delete this project and its tasks?')){W.tasks=W.tasks.filter(function(t){return t.project!==id});W.projects=W.projects.filter(function(p){return p.id!==id});lg('Deleted a project');sw();render()}}
+ else if(a==='newT'&&mgr())formT();else if(a==='openT')openT(id);
+ else if(a==='delT'&&mgr()){if(confirm('Delete this task?')){W.tasks=W.tasks.filter(function(t){return t.id!==id});sw();close();render()}}
+ else if(a==='mv'){var t=by(W.tasks),i=ST.indexOf(t.status),j=i+ +el.dataset.d;if(j<0||j>3)return;
+  if(!mgr()&&(t.assignee!==me.id||t.status==='done'||j>2))return toast('Submit work for Review; a manager marks it Completed.');
+  t.status=ST[j];t.history.push({t:me.name+' moved to '+SL[ST[j]],at:new Date().toISOString()});lg('Moved task “'+t.title+'” to '+SL[ST[j]]);sw();render()}
+ else if(a==='approve'&&isF()){D.u.forEach(function(u){if(u.id===id)u.ok=true});sv(D);render()}
+ else if((a==='reject'||a==='removeU')&&isF()){if(confirm('Remove this person?')){D.u=D.u.filter(function(u){return u.id!==id});W.tasks.forEach(function(t){if(t.assignee===id)t.assignee=me.id});sv(D);sw();render()}}
+ else if(FORMS[a])FORMS[a]();
+ else if(a==='delN'&&mgr()){W.notices=W.notices.filter(function(n){return n.id!==id});sw();render()}
+ else if(a==='delM'&&mgr()){W.roadmap=W.roadmap.filter(function(n){return n.id!==id});sw();render()}});
+document.addEventListener('change',function(ev){var el=ev.target;if(el.dataset.a==='togM'&&mgr()){var r=W.roadmap.filter(function(x){return x.id===+el.dataset.id})[0];r.done=el.checked;sw();render()}
+ if(el.id==='fs'){vProj.s=el.value;render()}if(el.id==='tp'){vTask.p=el.value;render()}});
+document.addEventListener('input',function(ev){var el=ev.target,p=el.selectionStart;if(el.id==='fq'||el.id==='tq'){(el.id==='fq'?vProj:vTask).q=el.value;render();var n=$(el.id);n.focus();n.setSelectionRange(p,p)}});
+$('ov').addEventListener('mousedown',function(e){if(e.target===$('ov'))close()});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+try{var th=localStorage.getItem('aponido-theme');if(th)document.documentElement.setAttribute('data-theme',th)}catch(e){}
+boot();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
