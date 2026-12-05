@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta name="google-site-verification" content="ue47wSbT5LNwu06ehUNaTCgj5WVXdCwK7vsbtQt3PCg" /><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>APONIDO Technologies – Internal Workspace</title>
 <meta name="robots" content="noindex,nofollow">
@@ -54,6 +54,25 @@ main{padding:1.3rem;min-width:0}.hd{display:flex;justify-content:space-between;a
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},LS='aponido-local',WS='aponido-ws';
+
+/* ---------- shared cloud sync (db capability) ---------- */
+var CL={db:null,ready:false,t:{},last:{},CH:150000};
+function cj(x){try{return JSON.parse(x)}catch(e){return null}}
+function cput(name,obj){ /* debounced, chunked save of one JSON blob */
+ var str=JSON.stringify(obj);if(CL.last[name]===str)return;
+ clearTimeout(CL.t[name]);CL.t[name]=setTimeout(function(){
+  if(!CL.db)return;CL.last[name]=str;var n=Math.max(1,Math.ceil(str.length/CL.CH)),i,ps=[];
+  for(i=0;i<n;i++)ps.push(CL.db.doc('cloud/'+name+'_'+i).set({n:n,i:i,d:str.slice(i*CL.CH,(i+1)*CL.CH)}));
+  Promise.all(ps).catch(function(){toast('Cloud save failed. Check connection.')});
+ },400)}
+function refreshUsers(){return cload('users').then(function(u){if(u&&u.u){var l;try{l=JSON.parse(localStorage.getItem(LS))||{}}catch(e){l={}}l.u=u.u;l.n=u.n;try{localStorage.setItem(LS,JSON.stringify(l))}catch(e){}CL.last.users=JSON.stringify({u:u.u,n:u.n})}}).catch(function(){})}
+function cload(name){ /* returns Promise<object|null> */
+ return CL.db.doc('cloud/'+name+'_0').get().then(function(d0){
+  if(!d0||!d0.exists||!(d0.data?d0.data():d0)){return null}
+  var x=d0.data?d0.data():d0,n=x.n||1,ps=[Promise.resolve(x)],i;
+  for(i=1;i<n;i++)ps.push(CL.db.doc('cloud/'+name+'_'+i).get().then(function(d){return d.data?d.data():d}));
+  return Promise.all(ps).then(function(a){return cj(a.map(function(z){return z&&z.d||''}).join(''))})
+ }).catch(function(){return null})}
 var SEED=[{name:'Rohit Kushwah',email:'rohitsinghkushwahji@gmail.com',salt:'39f7171dbc7b8b0b916385af9f556d0a',pw:'019158c6945559454980f3c912ae3a6cb7907dfca2d44e8886287c10fe636d55',title:'Founder'},
 {name:'Lakshya Gupta',email:'guptalakshya564@gmail.com',salt:'596c67dd333b03056e91125950fd8656',pw:'d01a8b6b0d1c225428289c871ce53b598cfd6d0523457e27474a87dbe17eac5e',title:'Co-founder'}];
 var ST=['todo','progress','review','done'],SL={todo:'To Do',progress:'In Progress',review:'Review',done:'Completed'};
@@ -63,15 +82,15 @@ var HZ=['Short-term goal','Monthly target','Quarterly goal','Long-term vision','
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function ld(){var d;try{d=JSON.parse(localStorage.getItem(LS))}catch(e){}d=d||{u:[],s:null,n:1};
  SEED.forEach(function(x){var u=d.u.filter(function(y){return y.email===x.email})[0];if(!u){u={id:d.n++,email:x.email};d.u.push(u)}u.name=x.name;u.salt=x.salt;u.pw=x.pw;u.role='founder';u.title=x.title;u.ok=true});
- d.u=d.u.filter(function(u){return u.role!=='client'});return d}
-function sv(d){try{localStorage.setItem(LS,JSON.stringify(d))}catch(e){}}
-var W;function lw(){try{W=JSON.parse(localStorage.getItem(WS))}catch(e){}W=W||{};['projects','tasks','reports','notices','roadmap','log','rev','exp','usr','ms','fc'].forEach(function(k){W[k]=W[k]||[]});W.goals=W.goals||{};if(!W.prods||!W.prods.length)W.prods=['WorkHive','TypeHive','Digital Store'];W.n=W.n||1;if(!W.products){W.products=W.prods.map(function(n){return{id:W.n++,name:n,logo:'',image:'',desc:'',cat:'',features:[],launch:'',ver:'',status:'',prog:0,price:'',mgr:0,team:[],tech:'',links:[],hist:[{t:'Added to portfolio',at:new Date().toISOString(),by:'System'}],arch:false}})}W.prods=W.products.map(function(p){return p.name})}
-function sw(){try{localStorage.setItem(WS,JSON.stringify(W))}catch(e){toast('Could not save (storage full or blocked).')}}
+ return d}
+function sv(d){try{localStorage.setItem(LS,JSON.stringify(d))}catch(e){}var c={u:d.u,n:d.n};cput('users',c)}
+var W;function lw(){try{W=JSON.parse(localStorage.getItem(WS))}catch(e){}W=W||{};['projects','tasks','reports','notices','roadmap','log','rev','exp','usr','ms','fc','inq'].forEach(function(k){W[k]=W[k]||[]});W.goals=W.goals||{};if(!W.prods||!W.prods.length)W.prods=['WorkHive','TypeHive','Digital Store'];W.n=W.n||1;if(!W.products){W.products=W.prods.map(function(n){return{id:W.n++,name:n,logo:'',image:'',desc:'',cat:'',features:[],launch:'',ver:'',status:'',prog:0,price:'',mgr:0,team:[],tech:'',links:[],hist:[{t:'Added to portfolio',at:new Date().toISOString(),by:'System'}],arch:false}})}W.prods=W.products.map(function(p){return p.name})}
+function sw(){try{localStorage.setItem(WS,JSON.stringify(W))}catch(e){}cput('ws',W)}
 function hx(pw,salt){var e=new TextEncoder();return crypto.subtle.importKey('raw',e.encode(pw),'PBKDF2',false,['deriveBits']).then(function(k){return crypto.subtle.deriveBits({name:'PBKDF2',salt:e.encode(salt),iterations:150000,hash:'SHA-256'},k,256)}).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
 function rnd(){var a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
 function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},2800)}
 var D,me,view='dash',mode='login';
-function users(){return D.u.filter(function(u){return u.ok})}
+function users(){return D.u.filter(function(u){return u.ok&&u.role!=='client'})}
 function UN(id){var u=D.u.filter(function(x){return x.id===id})[0];return u?u.name:'—'}
 function mgr(){return me.role==='founder'}function isF(){return me.title==='Founder'}
 function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -82,22 +101,23 @@ function late(t){return t.status!=='done'&&t.due&&t.due<today()}
 function PN(id){var p=W.projects.filter(function(x){return x.id===id})[0];return p?p.name:'—'}
 /* ---------- auth ---------- */
 function drawAuth(){var r=mode==='register';$('tl').setAttribute('aria-pressed',!r);$('tr').setAttribute('aria-pressed',r);
- $('af').innerHTML=(r?'<label>Full name<input name="name" autocomplete="name"></label>':'')+'<label>Email<input name="email" type="email" autocomplete="email"></label>'+(r?'<label>Phone<input name="phone" type="tel"></label><label>Role / designation<input name="desig"></label>':'')+'<label>Password'+(r?' (8+ characters)':'')+'<input name="password" type="password" autocomplete="'+(r?'new-password':'current-password')+'"></label><button class="btn">'+(r?'Request access':'Log in')+'</button>';$('am').textContent=''}
+ $('af').innerHTML=(r?'<label>Full name<input name="name" autocomplete="name"></label>':'')+'<label>Email<input name="email" type="email" autocomplete="email"></label>'+(r?'<label>Account type<select name="acct"><option value="client">Client</option><option value="employee">Team member</option></select></label><label>Phone<input name="phone" type="tel"></label><label>Company / designation<input name="desig"></label>':'')+'<label>Password'+(r?' (8+ characters)':'')+'<input name="password" type="password" autocomplete="'+(r?'new-password':'current-password')+'"></label><button class="btn">'+(r?'Request access':'Log in')+'</button>';$('am').textContent=''}
 $('tl').onclick=function(){mode='login';drawAuth()};$('tr').onclick=function(){mode='register';drawAuth()};
-$('af').addEventListener('submit',function(ev){ev.preventDefault();var b={};new FormData(ev.target).forEach(function(v,k){b[k]=String(v).trim()});var m=$('am');b.email=(b.email||'').toLowerCase();D=ld();
- if(mode==='register'){if(!b.name||b.email.indexOf('@')<1||b.password.length<8||!b.desig||b.phone.replace(/\D/g,'').length<7){m.textContent='Fill every field; password needs 8+ characters.';return}
+$('af').addEventListener('submit',function(ev){ev.preventDefault();(CL.db?refreshUsers():Promise.resolve()).then(function(){authGo(ev)})});
+function authGo(ev){var b={};new FormData(ev.target).forEach(function(v,k){b[k]=String(v).trim()});var m=$('am');b.email=(b.email||'').toLowerCase();D=ld();
+ if(mode==='register'){if(!b.name||b.email.indexOf('@')<1||b.password.length<8||(b.acct!=='client'&&!b.desig)||b.phone.replace(/\D/g,'').length<7){m.textContent='Fill every field; password needs 8+ characters.';return}
   if(D.u.some(function(u){return u.email===b.email})){m.textContent='This email is already registered.';return}
-  var s=rnd();hx(b.password,s).then(function(h){D.u.push({id:D.n++,name:b.name,email:b.email,phone:b.phone,title:b.desig,salt:s,pw:h,role:'employee',ok:false});sv(D);mode='login';drawAuth();$('am').textContent='Request sent. You can log in once the Founder approves it.'});return}
+  var s=rnd();hx(b.password,s).then(function(h){D.u.push({id:D.n++,name:b.name,email:b.email,phone:b.phone,title:b.desig||'Client',salt:s,pw:h,role:b.acct==='client'?'client':'employee',ok:b.acct==='client'});sv(D);mode='login';drawAuth();$('am').textContent=b.acct==='client'?'Account created. You can log in now.':'Request sent. You can log in once the Founder approves it.'});return}
  var u=D.u.filter(function(x){return x.email===b.email})[0];if(!u){m.textContent='Invalid email or password.';return}
- m.textContent='Please wait…';hx(b.password||'',u.salt).then(function(h){if(h!==u.pw){m.textContent='Invalid email or password.';return}if(!u.ok){m.textContent='Your account is waiting for Founder approval.';return}D.s=u.id;sv(D);boot()})});
-function boot(){D=ld();lw();me=D.u.filter(function(u){return u.id===D.s&&u.ok})[0];$('login').hidden=!!me;$('app').hidden=!me;if(!me){drawAuth();return}
- $('who').textContent=me.name+' · '+(mgr()?me.title:'Employee');var items=[['dash','Dashboard'],['projects','Projects'],['tasks','Tasks'],['prods','Products'],['team','Team'],['reports','Daily Reports'],['notices','Announcements']];if(mgr()){items.push(['roadmap','Roadmap']);[['xov','Company Overview'],['xrev','Revenue Analytics'],['xexp','Expense Management'],['xpl','Profit & Loss'],['xusr','User Analytics'],['xprod','Product Performance'],['xms','Milestones'],['xgoal','Company Goals'],['xgrow','Growth Tracker'],['xfc','Financial Forecast'],['xrpt','Reports']].forEach(function(i){items.push(i)})}
+ m.textContent='Please wait…';hx(b.password||'',u.salt).then(function(h){if(h!==u.pw){m.textContent='Invalid email or password.';return}if(!u.ok){m.textContent='Your account is waiting for Founder approval.';return}D.s=u.id;sv(D);boot()})};
+function boot(){D=ld();lw();me=D.u.filter(function(u){return u.id===D.s&&u.ok})[0];$('login').hidden=!!me;$('app').hidden=!me;if(!me){ccStop();drawAuth();return}ccStart();
+ $('who').textContent=me.name+' · '+(me.role==='client'?'Client':mgr()?me.title:'Employee');var items=[['dash','Dashboard'],['projects','Projects'],['tasks','Tasks'],['prods','Products'],['team','Team'],['reports','Daily Reports'],['notices','Announcements']];if(me.role==='client'){items=[['cs','Services'],['cn','Client Connect'],['ci','My Inquiry History'],['nt','Notifications']];if(['cs','sd','ci','cn','rm','nt'].indexOf(view)<0)view='cs'}else if(['cs','sd','ci'].indexOf(view)>-1)view='dash';if(me.role!=='client')items.push(['cn','Client Connect'],['nt','Notifications']);if(mgr()){items.push(['roadmap','Roadmap']);items.push(['cm','Client Management']);[['xov','Company Overview'],['xrev','Revenue Analytics'],['xexp','Expense Management'],['xpl','Profit & Loss'],['xusr','User Analytics'],['xprod','Product Performance'],['xms','Milestones'],['xgoal','Company Goals'],['xgrow','Growth Tracker'],['xfc','Financial Forecast'],['xrpt','Reports']].forEach(function(i){items.push(i)})}
  $('nav').innerHTML=items.map(function(i){return'<button class="nv" data-a="nav" data-id="'+i[0]+'">'+i[1]+'</button>'}).join('');render()}
 /* ---------- views ---------- */
 function bar(p){return'<div class="bar" role="progressbar" aria-valuenow="'+p+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+p+'%"></i></div>'}
 function empty(t){return'<p class="mu">'+t+'</p>'}
-function render(){[].forEach.call(document.querySelectorAll('.nv'),function(b){b.setAttribute('aria-current',b.dataset.id===(view==='pd'?'prods':view))});var m=$('main');
- try{m.innerHTML=(Object.assign({dash:vDash,projects:vProj,tasks:vTask,team:vTeam,reports:vRep,notices:vNot,roadmap:vRoad},XV))[view]()}catch(e){m.innerHTML='<p class="err">Something went wrong loading this page.</p>'}}
+function render(){ccBadge();[].forEach.call(document.querySelectorAll('.nv'),function(b){b.setAttribute('aria-current',b.dataset.id===(view==='pd'?'prods':view==='sd'?'cs':view==='rm'?'cn':view))});var m=$('main');
+ try{m.innerHTML=(Object.assign({dash:vDash,projects:vProj,tasks:vTask,team:vTeam,reports:vRep,notices:vNot,roadmap:vRoad,cs:vSvc,sd:vSvcD,ci:vInqC,cm:vInqM,cn:vCn,rm:vRm,nt:vNt},XV))[view]()}catch(e){m.innerHTML='<p class="err">Something went wrong loading this page.</p>'}}
 function vDash(){var ps=P(),ts=T(),t0=today(),wk=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
  var st=[['Total projects',ps.length],['Active projects',ps.filter(function(p){return p.status==='In Progress'}).length],['Completed projects',ps.filter(function(p){return p.status==='Completed'}).length],['Pending tasks',ts.filter(function(t){return t.status!=='done'}).length],['Overdue tasks',ts.filter(late).length],['Employees',users().filter(function(u){return u.role==='employee'}).length],["Today's tasks",ts.filter(function(t){return t.due===t0&&t.status!=='done'}).length]];
  var up=ts.filter(function(t){return t.status!=='done'&&t.due>=t0&&t.due<=wk}).map(function(t){return{n:t.title,d:t.due,k:'Task'}}).concat(ps.filter(function(p){return p.status!=='Completed'&&p.due>=t0&&p.due<=wk}).map(function(p){return{n:p.name,d:p.due,k:'Project'}})).sort(function(a,b){return a.d<b.d?-1:1});
@@ -321,6 +341,122 @@ document.addEventListener('change',function(ev){var el=ev.target;if(el.dataset.a
 document.addEventListener('input',function(ev){var el=ev.target,p=el.selectionStart;if(el.id==='fq'||el.id==='tq'){(el.id==='fq'?vProj:vTask).q=el.value;render();var n=$(el.id);n.focus();n.setSelectionRange(p,p)}});
 $('ov').addEventListener('mousedown',function(e){if(e.target===$('ov'))close()});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 try{var th=localStorage.getItem('aponido-theme');if(th)document.documentElement.setAttribute('data-theme',th)}catch(e){}
-boot();
+/* ---------- client communication ---------- */
+var SVC=[{id:'web',n:'Web Development',d:'Business websites, web apps and dashboards built to your requirements.'},{id:'app',n:'Mobile Applications',d:'Android and iOS apps from concept to launch.'},{id:'ai',n:'AI Development',d:'Custom AI features, automation and chatbots for your business.'},{id:'sw',n:'Software Development',d:'Custom software and internal tools tailored to your workflow.'},{id:'rob',n:'Robotics Research',d:'Robotics prototyping and research collaboration.'},{id:'hw',n:'Hardware Research',d:'Hardware design, prototyping and embedded systems.'}];
+var REC={founder:{l:'Founder',n:SEED[0].name,e:SEED[0].email},cofounder:{l:'Co-Founder',n:SEED[1].name,e:SEED[1].email}};
+var IST=['New','In Progress','Replied','Resolved','Closed'],curS=SVC[0],iv={s:'',m:''};
+function myK(){return isF()?'founder':'cofounder'}
+function cl(id){return D.u.filter(function(u){return u.id===id})[0]||{name:'—',email:'',phone:''}}
+function tos(a){return a.map(function(k){return REC[k].l}).join(' + ')}
+function isc(){return me&&me.role==='client'}
+function vSvc(){if(!isc())return empty('Not available.');return hd('Our services')+'<p class="mu">Choose a service to see details and contact the Founder and/or Co-Founder directly.</p><div class="grid2">'+SVC.map(function(v){return'<div class="card"><h3>'+esc(v.n)+'</h3><p class="mu">'+esc(v.d)+'</p><button class="btn sm" data-a="svc" data-id="'+v.id+'">View details</button></div>'}).join('')+'</div>'}
+function vSvcD(){if(!isc())return empty('Not available.');var v=curS;return hd(esc(v.n),'<button class="btn alt sm" data-a="nav" data-id="cs">← All services</button>')+'<div class="card"><p>'+esc(v.d)+'</p><p class="mu">Your details ('+esc(me.name)+', '+esc(me.email)+') are included in the email automatically.</p><label>Inquiry subject<input id="isub" value="'+esc('Inquiry about '+v.n)+'"></label><label style="grid-template-columns:auto 1fr;align-items:center;margin:.8rem 0"><input type="checkbox" id="both" style="width:auto"><span>Contact Founder and Co-Founder together</span></label><div class="row" style="justify-content:flex-start"><button class="btn" data-a="cF">Contact Founder</button><button class="btn" data-a="cC">Contact Co-Founder</button></div><p class="mu">Gmail will open with the email ready to send. Tick the box above to address both.</p></div>'}
+function sendInq(k){if(!isc())return;var sub=($('isub').value||'').trim()||('Inquiry about '+curS.n),both=$('both').checked,to=both?['founder','cofounder']:[k],now=new Date().toISOString();
+ var body='Dear '+(both?'Founder and Co-Founder':REC[k].n)+',\n\nI would like to discuss the following service with APONIDO Technologies.\n\nClient name: '+me.name+'\nClient email: '+me.email+'\nService: '+curS.n+'\nSubject: '+sub+'\n\nI am interested in this service and would appreciate a call or reply with details about scope, timeline and pricing. Please let me know a suitable time to talk.\n\nThank you,\n'+me.name;
+ var url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to.map(function(x){return REC[x].e}).join(','))+'&su='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+ W.inq.push({id:W.n++,cid:me.id,svc:curS.n,subj:sub,to:to,status:'New',at:now,hist:[{t:'Inquiry opened in Gmail for '+tos(to),at:now,by:me.name}]});lg('New client inquiry: '+curS.n);sw();
+ var w=null;try{w=window.open(url,'_blank','noopener')}catch(e){}
+ if(!w)modal('<h3>Open Gmail</h3><p class="mu">Your browser blocked the pop-up. Use this link to open the email:</p><p><a class="btn" href="'+esc(url)+'" target="_blank" rel="noopener">Open Gmail Compose</a></p><button class="btn alt" data-a="close">Close</button>');else toast('Gmail opened. Inquiry saved to your history.')}
+function hist(i){return(i.hist||[]).map(function(h){return'<div class="mu">'+esc(h.t)+' · '+esc(h.by)+' · '+new Date(h.at).toLocaleString()+'</div>'}).join('')}
+function vInqC(){if(!isc())return empty('Not available.');var l=W.inq.filter(function(i){return i.cid===me.id}).sort(function(a,b){return a.at<b.at?1:-1});
+ return hd('My inquiry history')+(l.length?'<div class="list">'+l.map(function(i){return'<div class="card"><div class="row"><b>'+esc(i.subj)+'</b><span class="tg">'+esc(i.status)+'</span></div><p class="mu">'+esc(i.svc)+' · To: '+esc(tos(i.to))+' · '+new Date(i.at).toLocaleString()+'</p>'+hist(i)+'</div>'}).join('')+'</div>':empty('You have not sent any inquiries yet.'))}
+function vInqM(){if(!mgr())return empty('Only the Founder and Co-Founder can open Client Management.');var all=W.inq.slice().sort(function(a,b){return a.at<b.at?1:-1}),k=myK();
+ var l=all.filter(function(i){return(!iv.s||i.status===iv.s)&&(iv.m!=='mine'||i.to.indexOf(k)>-1)}),cs=D.u.filter(function(u){return u.role==='client'});
+ return hd('Client Management')+'<div class="stats">'+IST.map(function(x){return'<div class="card stat"><b>'+all.filter(function(i){return i.status===x}).length+'</b><span>'+x+'</span></div>'}).join('')+'<div class="card stat"><b>'+cs.length+'</b><span>Clients</span></div></div>'+
+ '<h3>Service inquiries</h3><div class="fl" style="margin-top:.6rem"><select id="ifs"><option value="">All statuses</option>'+opts(IST,iv.s)+'</select><select id="ifm"><option value="">All inquiries (shared access)</option><option value="mine"'+(iv.m==='mine'?' selected':'')+'>Addressed to me</option></select></div>'+
+ (l.length?'<div class="list">'+l.map(function(i){var c=cl(i.cid),o=k==='founder'?'cofounder':'founder';return'<div class="card"><div class="row"><b>'+esc(i.subj)+'</b><select data-a="ist" data-id="'+i.id+'" style="width:auto">'+opts(IST,i.status)+'</select></div><p class="mu">'+esc(c.name)+' · '+esc(c.email)+' · '+esc(c.phone||'')+'</p><p class="mu">'+esc(i.svc)+' · To: '+esc(tos(i.to))+' · '+new Date(i.at).toLocaleString()+'</p>'+hist(i)+(i.to.indexOf(o)<0?'<button class="btn alt sm" data-a="iadd" data-id="'+i.id+'">Add '+REC[o].l+' to this conversation</button>':'')+'</div>'}).join('')+'</div>':empty('No inquiries match.'))+
+ '<h3 style="margin-top:1.2rem">Client profiles</h3><div class="grid2" style="margin-top:.6rem">'+(cs.length?cs.map(function(u){var n=all.filter(function(i){return i.cid===u.id});return'<div class="card"><b>'+esc(u.name)+'</b><p class="mu">'+esc(u.email)+' · '+esc(u.phone||'')+'</p><p class="mu">'+esc(u.title||'')+' · '+n.length+' inquir'+(n.length===1?'y':'ies')+'</p></div>'}).join(''):empty('No clients registered yet.'))+'</div>'}
+XA.svc=function(d,id){var v=SVC.filter(function(x){return x.id===d.id})[0];if(v&&isc()){curS=v;view='sd';render()}};
+XA.cF=function(){sendInq('founder')};XA.cC=function(){sendInq('cofounder')};
+XA.iadd=function(d,id){if(!mgr())return;var i=W.inq.filter(function(x){return x.id===id})[0];if(!i)return;var o=myK()==='founder'?'cofounder':'founder';if(i.to.indexOf(o)<0)i.to.push(o);i.hist.push({t:REC[o].l+' added to conversation',at:new Date().toISOString(),by:me.name});sw();render()};
+document.addEventListener('change',function(ev){var el=ev.target;if(el.dataset&&el.dataset.a==='ist'&&mgr()){var i=W.inq.filter(function(x){return x.id===+el.dataset.id})[0];if(i&&IST.indexOf(el.value)>-1){i.status=el.value;i.hist.push({t:'Status set to '+el.value,at:new Date().toISOString(),by:me.name});lg('Inquiry status: '+el.value);sw();render()}}else if(el.id==='ifs'){iv.s=el.value;render()}else if(el.id==='ifm'){iv.m=el.value;render()}});
+/* ---------- Client Connect ---------- */
+var CC=[],ccU=null,ccFirst=true,ccCur={cid:0,svc:'web'},ccT='chat';
+var KL={msg:'Message',quote:'Quotation',ms:'Milestone',rev:'Revision',tix:'Ticket',mtg:'Meeting',fb:'Feedback'},RL={founder:'Founder',cofounder:'Co-Founder',client:'Client'};
+function myR(){return isc()?'client':(isF()?'founder':'cofounder')}
+function seenK(){return'aponido-seen-'+me.id}
+function seen(){try{return localStorage.getItem(seenK())||''}catch(e){return''}}
+function unread(){var s=seen(),r=myR();return CC.filter(function(x){return(x.ur||x.r)!==r&&(x.u||x.at)>s})}
+function inRoom(x){return x.cid===ccCur.cid&&x.svc===ccCur.svc}
+function ccOk(){return!!(me&&CL.db&&(isc()?ccCur.cid===me.id:mgr()))}
+function svcN(id){var v=SVC.filter(function(x){return x.id===id})[0];return v?v.n:id}
+function ccPut(r){return CL.db.doc('cc/'+r.id).set(r).catch(function(){toast('Could not save. Check your connection.')})}
+function ccNew(k,d,cid,svc){var r={id:rnd().slice(0,14),cid:cid,svc:svc,k:k,by:me.name,r:myR(),at:new Date().toISOString(),d:d,h:[]};CC.push(r);ccPut(r);ccBody();return r}
+function ccUp(id,fn){var x=CC.filter(function(y){return y.id===id&&y.cid===ccCur.cid&&y.svc===ccCur.svc})[0];if(!x)return;var t=fn(x);if(!t)return;var n=new Date().toISOString();x.h=(x.h||[]).concat({t:t,by:me.name,at:n});x.u=n;x.ur=myR();x.ub=me.name;ccPut(x);ccBody()}
+function ccStop(){if(ccU){try{ccU()}catch(e){}ccU=null}CC=[];ccFirst=true}
+function ccStart(){ccStop();if(!CL.db||!me)return;var q=isc()?CL.db.collection('cc').where('cid','==',me.id):CL.db.collection('cc');
+ ccU=q.onSnapshot(function(s){var first=ccFirst;CC=s.docs.map(function(d){return d.data()});
+  if(!first)s.docChanges().forEach(function(c){var x=c.doc.data();if(c.type==='added'&&x.r!==myR())toast('New '+KL[x.k].toLowerCase()+' from '+x.by)});
+  ccFirst=false;ccBadge();if(view==='rm')ccBody();else if(view==='cn'||view==='nt')render()},function(){toast('Live updates disconnected. Reload the page.')})}
+function ccBadge(){if(!me)return;var n=unread().length;[].forEach.call(document.querySelectorAll('.nv'),function(b){if(b.dataset.id==='nt')b.textContent='Notifications'+(n?' ('+n+')':'')})}
+function vCn(){if(!CL.db)return hd('Client Connect')+empty('Client Connect needs the shared database. Open this page from its claude.ai link.');var u=unread();
+ function ub(c,s){var n=u.filter(function(x){return x.cid===c&&x.svc===s}).length;return n?' <span class="tg late">'+n+' new</span>':''}
+ if(isc())return hd('Client Connect')+'<p class="mu">One private room per service: chat, files, quotations, milestones, revisions, tickets, meetings and feedback.</p><div class="grid2">'+SVC.map(function(v){return'<div class="card"><h3>'+esc(v.n)+ub(me.id,v.id)+'</h3><p class="mu">'+esc(v.d)+'</p><button class="btn sm" data-a="ro" data-c="'+me.id+'" data-s="'+v.id+'">Open room</button></div>'}).join('')+'</div>';
+ var sn={},rs=[];CC.forEach(function(x){var k=x.cid+'_'+x.svc;if(!sn[k]){sn[k]=1;rs.push(x)}});var cs=D.u.filter(function(x){return x.role==='client'});
+ return hd('Client Connect')+'<p class="mu">Founder and Co-Founder share every client room.</p><div class="card"><h3>Open a room</h3><div class="fl" style="margin-top:.6rem"><select id="oc">'+opts(cs.map(function(x){return[x.id,x.name+' ('+x.email+')']}),'')+'</select><select id="os">'+opts(SVC.map(function(v){return[v.id,v.n]}),'')+'</select><button class="btn" data-a="ro2">Open</button></div></div><h3 style="margin:1rem 0 .6rem">Active rooms</h3>'+(rs.length?'<div class="grid2">'+rs.map(function(x){return'<div class="card"><b>'+esc(cl(x.cid).name)+'</b><p class="mu">'+esc(svcN(x.svc))+ub(x.cid,x.svc)+'</p><button class="btn sm" data-a="ro" data-c="'+x.cid+'" data-s="'+x.svc+'">Open</button></div>'}).join('')+'</div>':empty('No conversations yet.'))}
+var TABS=[['chat','Chat'],['quote','Quotes'],['ms','Milestones'],['rev','Revisions'],['tix','Tickets'],['mtg','Meetings'],['fb','Feedback'],['hist','History']];
+var ADDL={quote:['New quotation','s'],ms:['Add milestone','s'],rev:['Request revision','c'],tix:['New ticket','a'],mtg:['Schedule meeting','a'],fb:['Give feedback','c']};
+function vRm(){if(!ccOk())return empty('Room not available.');setTimeout(ccBody,0);
+ return hd(esc(svcN(ccCur.svc))+' · '+esc(cl(ccCur.cid).name),'<button class="btn alt sm" data-a="nav" data-id="cn">← Rooms</button>')+'<div class="card" id="rmh"></div><div class="fl" style="margin-top:1rem">'+TABS.map(function(t){return'<button class="btn alt sm" aria-pressed="'+(ccT===t[0])+'" data-a="ctab" data-id="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div><div id="rmb"></div>'+(ccT==='chat'?'<div class="card" style="margin-top:.8rem"><div class="fl" style="margin:0"><input id="cm_t" placeholder="Type a message…" style="flex:3"><button class="btn" data-a="csnd">Send</button><label class="btn alt" style="flex:0;cursor:pointer;text-align:center;white-space:nowrap">Attach file<input type="file" id="cm_f" hidden></label></div><p class="mu">Files up to 150 KB.</p></div>':'')}
+function recH(x){var d=x.d,b='',s=mgr(),c=isc(),tg=function(t){return' <span class="tg">'+esc(t)+'</span>'};
+ if(x.k==='msg'){if(d.url){var u=String(d.url);b=u.indexOf('data:')===0?(/^data:image\/(png|jpeg|gif|webp);/.test(u)?'<img src="'+esc(u)+'" alt="" style="max-width:100%;max-height:240px;border-radius:8px"><br>':'')+'<a href="'+esc(u)+'" download="'+esc(d.fn)+'">'+esc(d.fn)+'</a> <span class="mu">('+Math.round(d.sz/1024)+' KB)</span>':''}else b='<span style="white-space:pre-wrap">'+esc(d.t)+'</span>'}
+ else if(x.k==='quote'){b='<b>'+esc(d.title)+'</b> · ₹'+Number(d.amt).toLocaleString('en-IN')+tg(d.st==='accepted'?'Accepted – project approved':d.st)+'<p class="mu">'+esc(d.det||'')+'</p>'+(c&&d.st==='sent'?'<button class="btn sm" data-a="qa" data-id="'+x.id+'" data-v="accepted">Accept & approve project</button> <button class="btn alt sm" data-a="qa" data-id="'+x.id+'" data-v="declined">Decline</button>':'')}
+ else if(x.k==='ms'){b='<b>'+esc(d.title)+'</b>'+(d.due?' <span class="mu">due '+esc(d.due)+'</span>':'')+bar(d.pct)+(s?'<select data-a="msp" data-id="'+x.id+'" style="width:auto">'+opts([0,25,50,75,100].map(function(n){return[n,n+'%']}),d.pct)+'</select>':'<span class="mu">'+d.pct+'% complete</span>')}
+ else if(x.k==='fb'){b='<span style="color:var(--ac)">'+'★'.repeat(d.rate)+'☆'.repeat(5-d.rate)+'</span><p class="mu">'+esc(d.t||'')+'</p>'}
+ else{var o={rev:['open','in progress','done'],tix:['open','in progress','resolved'],mtg:['requested','confirmed','declined']}[x.k];
+  b='<b>'+esc(d.sub||d.topic||'')+'</b>'+(x.k==='mtg'?' <span class="mu">'+esc(new Date(d.when).toLocaleString())+'</span>':'')+(d.pr?tg(d.pr):'')+'<p class="mu" style="white-space:pre-wrap">'+esc(d.t||'')+'</p>'+(s?'<select data-a="sst" data-id="'+x.id+'" style="width:auto">'+opts(o,d.st)+'</select>':tg(d.st))}
+ return'<div class="card"><div class="row"><span><b>'+esc(x.by)+'</b>'+tg(RL[x.r])+(ccT==='hist'?tg(KL[x.k]):'')+'</span><span class="mu">'+new Date(x.at).toLocaleString()+'</span></div><div style="margin-top:.4rem">'+b+'</div>'+(ccT==='hist'?(x.h||[]).map(function(h){return'<div class="mu">'+esc(h.t)+' · '+esc(h.by)+' · '+new Date(h.at).toLocaleString()+'</div>'}).join(''):'')+'</div>'}
+function ccBody(){var b=$('rmb'),h=$('rmh');if(!b||!h||view!=='rm'||!ccOk())return;var rs=CC.filter(inRoom).sort(function(a,c){return a.at<c.at?-1:1}),ms=rs.filter(function(x){return x.k==='ms'}),
+ pc=ms.length?Math.round(ms.reduce(function(a,x){return a+x.d.pct},0)/ms.length):0,ap=rs.some(function(x){return x.k==='quote'&&x.d.st==='accepted'});
+ h.innerHTML='<div class="row"><span>Project: <b>'+(ap?'Approved':'Awaiting approval')+'</b></span><span class="mu">Progress '+pc+'%</span></div>'+bar(pc);
+ var L=rs.filter(function(x){return ccT==='hist'||x.k===(ccT==='chat'?'msg':ccT)}),a=ADDL[ccT],ok=a&&(a[1]==='a'||(a[1]==='s'&&mgr())||(a[1]==='c'&&isc()));
+ b.innerHTML=(ok?'<div style="margin-bottom:.7rem"><button class="btn" data-a="cadd" data-k="'+ccT+'">'+a[0]+'</button></div>':'')+(L.length?'<div class="list">'+L.map(recH).join('')+'</div>':empty('Nothing here yet.'));
+ if(ccT==='chat'){var m=b.querySelector('.list');if(m)window.scrollTo(0,document.body.scrollHeight)}}
+function vNt(){var r=myR(),s=seen(),l=CC.filter(function(x){return(x.ur||x.r)!==r}).sort(function(a,b){return(a.u||a.at)<(b.u||b.at)?1:-1}).slice(0,50);
+ return hd('Notifications','<button class="btn alt sm" data-a="nseen">Mark all read</button>')+(l.length?'<div class="list">'+l.map(function(x){var t=x.u||x.at;return'<div class="card row"><span>'+(t>s?'<span class="tg late">New</span> ':'')+esc(KL[x.k])+(x.u?' updated':' added')+' by '+esc(x.ub||x.by)+' · '+esc(svcN(x.svc))+(r==='client'?'':' · '+esc(cl(x.cid).name))+'<p class="mu">'+new Date(t).toLocaleString()+'</p></span><button class="btn sm" data-a="ro" data-c="'+x.cid+'" data-s="'+x.svc+'">Open</button></div>'}).join('')+'</div>':empty('No notifications yet.'))}
+function cf(k){var f={quote:[['title','Title'],['amt','Amount (₹)','number'],['det','Details','area']],ms:[['title','Milestone'],['due','Due date','date']],rev:[['t','What should be revised?','area']],tix:[['sub','Subject'],['t','Describe the issue','area'],['pr','Priority','sel']],mtg:[['when','Date and time','datetime-local'],['topic','Topic']],fb:[['rate','Rating (5 = excellent)','sel'],['t','Comments','area']]}[k];if(!f)return;
+ modal('<h3>'+ADDL[k][0]+'</h3><form data-g="'+k+'">'+f.map(function(x){return F(x[1],x[0],'',x[2]||'text',x[0]==='pr'?opts(['Low','Medium','High'],'Medium'):x[0]==='rate'?opts([5,4,3,2,1],5):'')}).join('')+'<p class="err" id="ge"></p><div class="row"><button class="btn">Save</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>')}
+document.addEventListener('submit',function(ev){var f=ev.target,k=f.getAttribute('data-g');if(!k)return;ev.preventDefault();if(!ccOk())return;var b={};new FormData(f).forEach(function(v,n){b[n]=String(v).trim()});var e=$('ge'),d;function no(m){e.textContent=m}
+ if((k==='quote'||k==='ms')&&!mgr())return;if((k==='rev'||k==='fb')&&!isc())return;
+ if(k==='quote'){if(!b.title||!(+b.amt>0))return no('Title and a positive amount are required.');d={title:b.title,amt:+b.amt,det:b.det,st:'sent'}}
+ else if(k==='ms'){if(!b.title)return no('Milestone title is required.');d={title:b.title,due:b.due,pct:0}}
+ else if(k==='rev'){if(!b.t)return no('Describe the revision.');d={t:b.t,st:'open'}}
+ else if(k==='tix'){if(!b.sub||!b.t)return no('Subject and description are required.');d={sub:b.sub,t:b.t,pr:b.pr,st:'open'}}
+ else if(k==='mtg'){if(!b.when)return no('Choose date and time.');d={when:b.when,topic:b.topic||'Meeting',st:isc()?'requested':'confirmed'}}
+ else if(k==='fb'){d={rate:Math.max(1,Math.min(5,+b.rate||5)),t:b.t}}else return;
+ ccNew(k,d,ccCur.cid,ccCur.svc);close();toast('Saved.')});
+XA.ro=function(d){ccCur={cid:+d.c,svc:d.s};ccT='chat';view='rm';render()};
+XA.ro2=function(){var c=+$('oc').value;if(!c||!mgr())return toast('Select a client first.');ccCur={cid:c,svc:$('os').value};ccT='chat';view='rm';render()};
+XA.ctab=function(d){ccT=d.id;render()};XA.cadd=function(d){if(ccOk())cf(d.k)};
+XA.csnd=function(){if(!ccOk())return;var i=$('cm_t'),t=i.value.trim();if(!t)return;i.value='';ccNew('msg',{t:t},ccCur.cid,ccCur.svc)};
+XA.qa=function(d){if(!isc()||!ccOk())return;ccUp(d.id,function(x){if(x.k==='quote'&&x.d.st==='sent'&&(d.v==='accepted'||d.v==='declined')){x.d.st=d.v;return'Quotation '+d.v+' by client'+(d.v==='accepted'?' – project approved':'')}})};
+XA.nseen=function(){try{localStorage.setItem(seenK(),new Date().toISOString())}catch(e){}render()};
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='cm_t'){e.preventDefault();XA.csnd()}});
+document.addEventListener('change',function(ev){var el=ev.target,a=el.dataset&&el.dataset.a;
+ if(a==='sst'&&mgr()&&ccOk()){ccUp(el.dataset.id,function(x){if(['rev','tix','mtg'].indexOf(x.k)>-1){x.d.st=el.value;return'Status set to '+el.value}})}
+ else if(a==='msp'&&mgr()&&ccOk()){ccUp(el.dataset.id,function(x){if(x.k==='ms'){x.d.pct=Math.max(0,Math.min(100,+el.value||0));return'Progress set to '+x.d.pct+'%'}})}
+ else if(el.id==='cm_f'&&ccOk()){var f=el.files[0];if(!f)return;if(f.size>150000){toast('File too large (max 150 KB).');el.value='';return}var r=new FileReader();r.onload=function(){ccNew('msg',{fn:f.name,mime:f.type,sz:f.size,url:r.result},ccCur.cid,ccCur.svc)};r.readAsDataURL(f)}});
+function liveSync(){if(!CL.db)return;CL.db.collection('cloud').onSnapshot(function(sn){var g={};sn.docs.forEach(function(d){var x=d.data();if(!x||typeof x.d!=='string')return;var m=/^(.*)_(\d+)$/.exec(d.id||'');var nm=m?m[1]:null,ix=x.i||0;if(!nm&&x.n!==undefined)return;(g[nm]=g[nm]||{n:x.n,p:[]}).p[ix]=x.d});
+ ['users','ws'].forEach(function(nm){var o=g[nm];if(!o||CL.t[nm])return;for(var i=0;i<o.n;i++)if(typeof o.p[i]!=='string')return;var str=o.p.join(''),v=cj(str);if(!v)return;var cur=nm==='users'?{u:D&&D.u,n:D&&D.n}:W;var cs=JSON.stringify(cur);if(nm==='users'&&D&&v.u){var strip=JSON.stringify({u:v.u,n:v.n});if(strip===cs)return;try{var l=JSON.parse(localStorage.getItem(LS))||{};l.u=v.u;l.n=v.n;localStorage.setItem(LS,JSON.stringify(l))}catch(e){}D.u=ld().u;D.n=v.n;CL.last.users=strip;ccRef()}
+  else if(nm==='ws'&&W&&str!==cs){try{localStorage.setItem(WS,str)}catch(e){}var ps=D;lw();CL.last.ws=str;ccRef()}})})}
+function ccRef(){if(!me)return;var a=document.activeElement,t=a&&a.tagName;if($('ov').classList.contains('on')||t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;if(view==='rm')ccBody();else render()}
+function startCloud(){
+ if(!window.claude||!claude.use){boot();return}
+ var done=false,tm=setTimeout(function(){if(!done){done=true;boot()}},10000);
+ claude.use('db').then(function(db){
+  if(!db){if(!done){done=true;clearTimeout(tm);boot()}return}
+  CL.db=db;
+  return Promise.all([cload('users'),cload('ws')]).then(function(r){
+   var u=r[0],w=r[1],loc;
+   if(u&&u.u){try{loc=JSON.parse(localStorage.getItem(LS))||{}}catch(e){loc={}}loc.u=u.u;loc.n=u.n;localStorage.setItem(LS,JSON.stringify(loc))}
+   if(w){localStorage.setItem(WS,JSON.stringify(w))}
+   CL.ready=true;setTimeout(liveSync,0);
+   if(!done){done=true;clearTimeout(tm);boot()}
+   /* first time: push existing local data up so nothing is lost */
+   if(!u||!w){D=D||ld();sv(D);if(W)sw()}
+  })
+ }).catch(function(){if(!done){done=true;clearTimeout(tm);boot()}});
+}
+startCloud();
 })();
 </script></body></html>
