@@ -108,8 +108,8 @@ var HZ=['Short-term goal','Monthly target','Quarterly goal','Long-term vision','
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function ld(){return D||{u:[],s:null,n:1}}
 function sv(){}
-var W;function lw(){try{W=JSON.parse(localStorage.getItem(WS))}catch(e){}W=clean(W||{});['projects','tasks','reports','notices','roadmap','log','rev','exp','usr','ms','fc','inq'].forEach(function(k){W[k]=W[k]||[]});W.goals=W.goals||{};if(!W.prods||!W.prods.length)W.prods=['WorkHive','TypeHive','Digital Store'];W.n=W.n||1;if(!W.products){W.products=W.prods.map(function(n){return{id:W.n++,name:n,logo:'',image:'',desc:'',cat:'',features:[],launch:'',ver:'',status:'',prog:0,price:'',mgr:0,team:[],tech:'',links:[],hist:[{t:'Added to portfolio',at:new Date().toISOString(),by:'System'}],arch:false}})}W.prods=W.products.map(function(p){return p.name})}
-function sw(){try{localStorage.setItem(WS,JSON.stringify(W))}catch(e){}cput('ws',W)}
+var W;function lw(){try{W=JSON.parse(localStorage.getItem(WS))}catch(e){}W=clean(W||{});['projects','tasks','reports','notices','roadmap','log','rev','exp','usr','ms','fc','inq'].forEach(function(k){W[k]=W[k]||[]});W.goals=W.goals||{};if(!W.prods||!W.prods.length)W.prods=['WorkHive','TypeHive','Digital Store'];W.projects=DB.projects;W.tasks=DB.tasks;W.n=W.n||1;if(!W.products){W.products=W.prods.map(function(n){return{id:W.n++,name:n,logo:'',image:'',desc:'',cat:'',features:[],launch:'',ver:'',status:'',prog:0,price:'',mgr:0,team:[],tech:'',links:[],hist:[{t:'Added to portfolio',at:new Date().toISOString(),by:'System'}],arch:false}})}W.prods=W.products.map(function(p){return p.name})}
+function sw(){try{localStorage.setItem(WS,JSON.stringify(Object.assign({},W,{projects:[],tasks:[]})))}catch(e){}cput('ws',W)}
 function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},2800)}
 var D,me,view='dash',mode='login';
 function users(){return D.u.filter(function(u){return u.ok&&u.role!=='client'})}
@@ -133,14 +133,23 @@ function authGo(f){var b={};new FormData(f).forEach(function(v,k){b[k]=k==='pass
  say('Please wait…');sb.auth.signInWithPassword({email:b.email,password:b.password||''}).then(function(r){if(r.error)return say(r.error.message);load()})}
 function forgot(){var i=$('af').querySelector('[name=email]'),e=i?i.value.trim():'';if(e.indexOf('@')<1)return say('Pehle apna email likhiye.');
  sb.auth.resetPasswordForEmail(e,{redirectTo:location.href.split('#')[0]}).then(function(r){say(r.error?r.error.message:'Agar account hai to reset link email par bheja gaya hai.')})}
+var DB={projects:[],tasks:[]};
+function uidOf(a,id){var x=a.filter(function(y){return y.id===+id})[0];return x?x.uid:null}
+function fetchWork(){return Promise.all([sb.from('projects').select('*'),sb.from('tasks').select('*')]).then(function(r){
+ if(r[0].error||r[1].error){toast('Projects/tasks load nahi hue. Page reload karein.');return}
+ DB.projects=r[0].data.map(function(p){return{id:nId(p.id),uid:p.id,name:p.name,desc:p.description||'',cat:p.category||'',status:p.status,prio:p.priority,start:p.start_date||'',due:p.due_date||'',leader:p.leader?nId(p.leader):0,team:(p.team||[]).map(nId),progress:p.progress}});
+ DB.tasks=r[1].data.map(function(t){return{id:nId(t.id),uid:t.id,title:t.title,desc:t.description||'',project:nId(t.project_id),assignee:t.assignee?nId(t.assignee):0,prio:t.priority,due:t.due_date||'',status:t.status,comments:[],history:[]}});
+ clean(DB);if(W){W.projects=DB.projects;W.tasks=DB.tasks}})}
+function dbDo(q,log,after){return q.then(function(r){if(r.error||(Array.isArray(r.data)&&!r.data.length))return toast(r.error?r.error.message:'Permission nahi hai ya record nahi mila.');
+ return fetchWork().then(function(){if(log){lg(log);sw()}if(after)after();render();toast('Saved.')})},function(){toast('Network error. Dobara try karein.')})}
 function nId(u){return parseInt(u.replace(/-/g,'').slice(0,12),16)}
-function out(msg){D=null;me=null;$('app').hidden=true;$('login').hidden=false;mode='login';drawAuth();if(msg)say(msg)}
+function out(msg){DB={projects:[],tasks:[]};D=null;me=null;$('app').hidden=true;$('login').hidden=false;mode='login';drawAuth();if(msg)say(msg)}
 function load(){return sb.auth.getSession().then(function(r){var s=r.data.session;if(!s)return out();
  return sb.from('profiles').select('*').then(function(q){if(q.error)return out(q.error.message);
   var list=q.data.map(function(p){var lead=p.role==='founder'||p.role==='cofounder';return{id:nId(p.id),uid:p.id,name:p.name||p.email||'User',email:p.email||'',phone:'',role:lead?'founder':p.role,title:p.role==='founder'?'Founder':p.role==='cofounder'?'Co-founder':p.role==='client'?'Client':'Employee',ok:p.approved}});
   var mine=list.filter(function(u){return u.uid===s.user.id})[0];
   if(!mine||!mine.ok)return sb.auth.signOut().then(function(){out(mine?'Aapka account Founder approval ka wait kar raha hai.':'Is account ko access nahi hai.')});
-  D={u:list,s:mine.id,n:1};boot()})})}
+  D={u:list,s:mine.id,n:1};return fetchWork().then(boot)})})}
 function boot(){D=ld();lw();me=D.u.filter(function(u){return u.id===D.s&&u.ok})[0];$('login').hidden=!!me;$('app').hidden=!me;if(!me){ccStop();drawAuth();return}ccStart();
  $('who').textContent=me.name+' · '+(me.role==='client'?'Client':mgr()?me.title:'Employee');var items=[['dash','Dashboard'],['projects','Projects'],['tasks','Tasks'],['prods','Products'],['team','Team'],['reports','Daily Reports'],['notices','Announcements']];if(me.role==='client'){items=[['cs','Services'],['cn','Client Connect'],['ci','My Inquiry History'],['nt','Notifications']];if(['cs','sd','ci','cn','rm','nt'].indexOf(view)<0)view='cs'}else if(['cs','sd','ci'].indexOf(view)>-1)view='dash';if(me.role!=='client')items.push(['cn','Client Connect'],['nt','Notifications']);if(mgr()){items.push(['roadmap','Roadmap']);items.push(['cm','Client Management']);[['xov','Company Overview'],['xrev','Revenue Analytics'],['xexp','Expense Management'],['xpl','Profit & Loss'],['xusr','User Analytics'],['xprod','Product Performance'],['xms','Milestones'],['xgoal','Company Goals'],['xgrow','Growth Tracker'],['xfc','Financial Forecast'],['xrpt','Reports']].forEach(function(i){items.push(i)})}
  $('nav').innerHTML=items.map(function(i){return'<button class="nv" data-a="nav" data-id="'+i[0]+'">'+i[1]+'</button>'}).join('');render()}
@@ -180,7 +189,7 @@ function formP(p){p=p||{progress:0,team:[],status:'Planning',prio:'Medium',start
 function formT(){var ps=W.projects.map(function(p){return[p.id,p.name]});if(!ps.length){toast('Create a project first.');return}
  modal('<h3>New task</h3><form data-f="T">'+F('Title','title')+F('Description','desc','','area')+F('Project','project',0,'sel',opts(ps))+F('Assign to','assignee',0,'sel',opts(ulist()))+F('Priority','prio',0,'sel',opts(PR,'Medium'))+F('Deadline','due','','date')+'<p class="err" id="fe"></p><div class="row"><button class="btn">Create</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>')}
 function openT(id){var t=W.tasks.filter(function(x){return x.id===id})[0];if(!t)return;
- modal('<div class="row"><h3>'+esc(t.title)+'</h3><button class="btn alt sm" data-a="close">Close</button></div><p class="mu">'+esc(PN(t.project))+' · '+esc(UN(t.assignee))+' · '+SL[t.status]+' · '+t.prio+(t.due?' · due '+t.due:'')+'</p><p>'+esc(t.desc)+'</p><h3>Comments</h3><div class="list">'+(t.comments.length?t.comments.map(function(c){return'<div><b>'+esc(UN(c.by))+'</b> <span class="mu">'+new Date(c.at).toLocaleString()+'</span><br>'+esc(c.text)+'</div>'}).join(''):empty('No comments.'))+'</div><form data-f="C" style="margin:.6rem 0"><input type="hidden" name="id" value="'+id+'"><input name="text" placeholder="Add a comment" aria-label="Comment"><button class="btn sm">Post</button><p class="err" id="fe"></p></form><h3>History</h3><div class="list">'+t.history.map(function(h){return'<p class="mu">'+new Date(h.at).toLocaleString()+' – '+esc(h.t)+'</p>'}).join('')+'</div>'+(mgr()?'<p><button class="btn bad sm" data-a="delT" data-id="'+id+'">Delete task</button></p>':''))}
+ modal('<div class="row"><h3>'+esc(t.title)+'</h3><button class="btn alt sm" data-a="close">Close</button></div><p class="mu">'+esc(PN(t.project))+' · '+esc(UN(t.assignee))+' · '+SL[t.status]+' · '+t.prio+(t.due?' · due '+t.due:'')+'</p><p>'+esc(t.desc)+'</p>'+(mgr()?'<p><button class="btn bad sm" data-a="delT" data-id="'+id+'">Delete task</button></p>':''))}
 var FORMS={newR:function(){modal('<h3>Daily work report</h3><form data-f="R">'+F("Today's completed work",'done','','area')+F('Work in progress','prog','','area')+F('Problems faced','prob','','area')+F("Tomorrow's plan",'next','','area')+F('Time spent (hours)','hours','','number',0,' min="0" max="24" step="0.5"')+'<p class="err" id="fe"></p><div class="row"><button class="btn">Submit</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>')},
  newN:function(){modal('<h3>Post announcement</h3><form data-f="N">'+F('Title','title')+F('Message','body','','area')+'<label style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" name="imp" style="width:auto">Mark as important</label><p class="err" id="fe"></p><div class="row"><button class="btn">Post</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>')},
  newM:function(){modal('<h3>Roadmap item</h3><form data-f="M">'+F('Title','title')+F('Type','hz',0,'sel',opts(HZ))+F('Target date','date','','date')+'<p class="err" id="fe"></p><div class="row"><button class="btn">Add</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>')}};
@@ -341,9 +350,10 @@ if(FX[k]){if(!mgr())return;var er=FX[k](b,f);if(er){no(er);return}sw();close();r
   var pg=Math.max(0,Math.min(100,+b.progress||0)),old=id?W.projects.filter(function(p){return p.id===id})[0]:null;
   if(b.status==='Completed'&&!isF()&&(!old||old.status!=='Completed'))return no('Only the Founder can approve a project as Completed.');
   var o={name:b.name,desc:b.desc,cat:b.cat,status:b.status,prio:b.prio,start:b.start,due:b.due,leader:+b.leader,team:b.teamIds,progress:pg};
-  if(old){Object.assign(old,o);lg('Updated project '+o.name)}else{o.id=nid();W.projects.push(o);lg('Created project '+o.name)}}
+  var row={name:o.name,description:o.desc,category:o.cat,status:o.status,priority:o.prio,start_date:o.start,due_date:o.due,leader:uidOf(D.u,o.leader),team:o.team.map(function(i){return uidOf(D.u,i)}).filter(Boolean),progress:Math.round(pg)};
+  dbDo((old?sb.from('projects').update(row).eq('id',old.uid):sb.from('projects').insert(row)).select(),(old?'Updated':'Created')+' project '+o.name,close);return}
  else if(k==='T'){if(!mgr())return;if(!b.title)return no('Title is required.');if(b.due&&b.due<today())return no('Deadline cannot be in the past.');
-  W.tasks.push({id:nid(),title:b.title,desc:b.desc,project:+b.project,assignee:+b.assignee,prio:b.prio,due:b.due,status:'todo',comments:[],history:[{t:'Created by '+me.name,at:now}]});lg('Created task '+b.title)}
+  dbDo(sb.from('tasks').insert({title:b.title,description:b.desc,project_id:uidOf(W.projects,b.project),assignee:uidOf(D.u,b.assignee),priority:b.prio,due_date:b.due||null}).select(),'Created task '+b.title,close);return}
  else if(k==='C'){var t=W.tasks.filter(function(x){return x.id===id})[0];if(!t||!b.text)return no('Write a comment first.');if(!mgr()&&t.assignee!==me.id)return;t.comments.push({by:me.id,text:b.text,at:now});sw();openT(id);return}
  else if(k==='R'){if(!b.done||!b.prog||!b.next||b.hours===''||isNaN(+b.hours))return no('Completed work, progress, tomorrow’s plan and hours are required.');W.reports.unshift({by:me.id,date:today(),done:b.done,prog:b.prog,prob:b.prob,next:b.next,hours:+b.hours});lg('Submitted daily report')}
  else if(k==='N'){if(!mgr())return;if(!b.title||!b.body)return no('Title and message are required.');W.notices.unshift({id:nid(),title:b.title,body:b.body,imp:!!b.imp,by:me.id,at:now});lg('Posted announcement '+b.title)}
@@ -352,16 +362,16 @@ if(FX[k]){if(!mgr())return;var er=FX[k](b,f);if(er){no(er);return}sw();close();r
 /* ---------- clicks ---------- */
 document.addEventListener('click',function(ev){var el=ev.target.closest('[data-a]');if(!el||el.type==='checkbox')return;var a=el.dataset.a,id=+el.dataset.id;
  function by(arr){return arr.filter(function(x){return x.id===id})[0]}
- if(XA[a]){XA[a](el.dataset,id);return}if(a==='nav'){view=el.dataset.id;render()}else if(a==='close')close();
+ if(XA[a]){XA[a](el.dataset,id);return}if(a==='nav'){view=el.dataset.id;render();if(['dash','projects','tasks','team'].indexOf(view)>-1)fetchWork().then(ccRef)}else if(a==='close')close();
  else if(a==='theme'){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches),n=d?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('aponido-theme',n)}catch(e){}}
  else if(a==='logout'){sb.auth.signOut().then(function(){out()})}
  else if(a==='newP'&&mgr())formP();else if(a==='editP'&&mgr())formP(by(W.projects));
- else if(a==='delP'&&isF()){if(confirm('Delete this project and its tasks?')){W.tasks=W.tasks.filter(function(t){return t.project!==id});W.projects=W.projects.filter(function(p){return p.id!==id});lg('Deleted a project');sw();render()}}
+ else if(a==='delP'&&isF()){if(confirm('Delete this project and its tasks?'))dbDo(sb.from('projects').delete().eq('id',by(W.projects).uid).select(),'Deleted a project')}
  else if(a==='newT'&&mgr())formT();else if(a==='openT')openT(id);
- else if(a==='delT'&&mgr()){if(confirm('Delete this task?')){W.tasks=W.tasks.filter(function(t){return t.id!==id});sw();close();render()}}
+ else if(a==='delT'&&mgr()){if(confirm('Delete this task?'))dbDo(sb.from('tasks').delete().eq('id',by(W.tasks).uid).select(),'Deleted a task',close)}
  else if(a==='mv'){var t=by(W.tasks),i=ST.indexOf(t.status),j=i+ +el.dataset.d;if(j<0||j>3)return;
   if(!mgr()&&(t.assignee!==me.id||t.status==='done'||j>2))return toast('Submit work for Review; a manager marks it Completed.');
-  t.status=ST[j];t.history.push({t:me.name+' moved to '+SL[ST[j]],at:new Date().toISOString()});lg('Moved task “'+t.title+'” to '+SL[ST[j]]);sw();render()}
+  dbDo(mgr()?sb.from('tasks').update({status:ST[j]}).eq('id',t.uid).select():sb.rpc('move_task',{task:t.uid,new_status:ST[j]}),'Moved task “'+t.title+'” to '+SL[ST[j]])}
  else if(a==='approve'&&isF()){sb.from('profiles').update({approved:true}).eq('id',by(D.u).uid).select().then(function(r){if(r.error||!r.data.length)return toast('Approve nahi hua.');load()})}
  else if((a==='reject'||a==='removeU')&&isF()){if(confirm('Remove this person?')){sb.from('profiles').delete().eq('id',by(D.u).uid).select().then(function(r){if(r.error||!r.data.length)return toast('Remove nahi hua.');W.tasks.forEach(function(t){if(t.assignee===id)t.assignee=me.id});sw();load()})}}
  else if(FORMS[a])FORMS[a]();
