@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aponido.online/sitemap.xml
